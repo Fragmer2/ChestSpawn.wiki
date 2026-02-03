@@ -1053,7 +1053,7 @@ java -Xms2G -Xmx4G -jar paper.jar
 ## Still Having Issues?
 
 **Create detailed bug report:**
-- https://github.com/[your-repo]/issues
+- **Issues:** [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)
 
 **Include:**
 1.  Plugin version
