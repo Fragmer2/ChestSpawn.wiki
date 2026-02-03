@@ -46,7 +46,7 @@ SpawnChestPlugin is an advanced Minecraft plugin that spawns treasure chests at 
 ##  Support
 
 - **Issues:** [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)
-- **Discord:** [Join our Discord](https://discord.gg/cgwAMXDcyh)
+- **Discord:** [Join our Discord](https://discord.gg/AAZkJBPeva)
 - **SpigotMC:** [Plugin Page](https://modrinth.com/plugin/chest-spawn)
 
 ##  License
