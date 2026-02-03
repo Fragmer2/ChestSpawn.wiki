@@ -1,4 +1,4 @@
-# ❓ Frequently Asked Questions
+#  Frequently Asked Questions
 
 ## General Questions
 
@@ -46,11 +46,11 @@
 
 ### Q: Plugin doesn't load/work?
 **Check these:**
-1. ✅ Correct Minecraft version?
-2. ✅ Using Spigot/Paper (not Vanilla)?
-3. ✅ JAR file in `/plugins` folder?
-4. ✅ Server restarted after installing?
-5. ✅ Check console for errors
+1.  Correct Minecraft version?
+2.  Using Spigot/Paper (not Vanilla)?
+3.  JAR file in `/plugins` folder?
+4.  Server restarted after installing?
+5.  Check console for errors
 
 **Common errors:**
 ```
@@ -742,7 +742,7 @@ Change any message, reload config.
 
 ### Q: Can I modify the plugin?
 **A:** Yes! It's open source.
-
+ 
 **If you distribute modified version:**
 - Credit original author
 - Follow license terms
@@ -758,13 +758,11 @@ Change any message, reload config.
 ## Still Need Help?
 
 **Contact methods:**
-1. 📝 GitHub Issues - Bug reports & features
-2. 💬 Discord - Quick help & community
-3. 📧 SpigotMC - Plugin thread
-4. 📖 Wiki - Read all documentation
+1.  GitHub Issues - Bug reports & features https://github.com/Fragmer2/ChestSpawn/issues
+2.  Discord - Quick help & community https://discord.gg/cgwAMXDcyh
 
 **Before asking:**
-1. ✅ Read this FAQ
-2. ✅ Check Troubleshooting page
-3. ✅ Search existing issues
-4. ✅ Include error messages & versions
+1.  Read this FAQ
+2.  Check Troubleshooting page
+3.  Search existing issues
+4.  Include error messages & versions
