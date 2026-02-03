@@ -1,4 +1,4 @@
-# 🌍 Language Files Guide
+#  Language Files Guide
 
 ## Overview
 
