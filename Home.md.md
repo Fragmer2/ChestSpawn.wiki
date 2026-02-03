@@ -1,4 +1,4 @@
-# 🎁 SpawnChestPlugin - Complete Documentation
+# SpawnChestPlugin - Complete Documentation
 
 ![Version](https://img.shields.io/badge/version-4.2-blue)
 ![Minecraft](https://img.shields.io/badge/minecraft-1.18--1.20.6-green)
@@ -20,19 +20,19 @@ SpawnChestPlugin is an advanced Minecraft plugin that spawns treasure chests at 
 - ** Summoner Apple** - Special item to spawn chests on demand
 - ** Particle Effects** - Beautiful visual effects for chest spawns
 
-## 📖 Documentation Sections
+## Documentation Sections
 
-1. **[Installation](Installation)** - How to install and setup
-2. **[Configuration](Configuration)** - All config options explained
-3. **[Commands](Commands)** - Complete command reference
-4. **[Permissions](Permissions)** - Permission nodes
-5. **[Legendary Items](Legendary-Items)** - All legendary items and abilities
-6. **[Custom Loot](Custom-Loot)** - How to create custom loot tables
-7. **[Statistics](Statistics)** - Player stats and achievements
-8. **[Language Files](Language-Files)** - Multi-language support
-9. **[API](API)** - For developers
-10. **[FAQ](FAQ)** - Frequently asked questions
-11. **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+1. **[Installation](https://github.com/Fragmer2/ChestSpawn/wiki/Installation.md)** - How to install and setup
+2. **[Configuration](https://github.com/Fragmer2/ChestSpawn/wiki/Configuration.md)** - All config options explained
+3. **[Commands](https://github.com/Fragmer2/ChestSpawn/wiki/Commands.md)** - Complete command reference
+4. **[Permissions](https://github.com/Fragmer2/ChestSpawn/wiki/Permissions.md)** - Permission nodes
+5. **[Legendary Items](https://github.com/Fragmer2/ChestSpawn/wiki/Legendary%E2%80%90Items.md)** - All legendary items and abilities
+6. **[Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md)** - How to create custom loot tables
+7. **[Statistics](https://github.com/Fragmer2/ChestSpawn/wiki/Statistics.md)** - Player stats and achievements
+8. **[Language Files](https://github.com/Fragmer2/ChestSpawn/wiki/Language%E2%80%90Files.md)** - Multi-language support
+9. **[API](https://github.com/Fragmer2/ChestSpawn/wiki/API.md)** - For developers
+10. **[FAQ](https://github.com/Fragmer2/ChestSpawn/wiki/FAQ.md)** - Frequently asked questions
+11. **[Troubleshooting](https://github.com/Fragmer2/ChestSpawn/wiki/Troubleshooting.md)** - Common issues and solutions
 
 ##  Quick Start
 
