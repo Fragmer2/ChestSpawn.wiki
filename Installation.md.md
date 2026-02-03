@@ -1,4 +1,4 @@
-# 📥 Installation Guide
+#  Installation Guide
 
 ## Requirements
 
@@ -79,17 +79,17 @@ settings:
 
 After installation, verify everything works:
 
-1. ✅ Check console for `[SpawnChestPlugin] Plugin enabled`
-2. ✅ Run `/chestconfig list features` - should show settings
-3. ✅ Run `/chestnow` - chest should spawn
-4. ✅ Open chest - should contain loot
+1.  Check console for `[SpawnChestPlugin] Plugin enabled`
+2.  Run `/chestconfig list features` - should show settings
+3.  Run `/chestnow` - chest should spawn
+4.  Open chest - should contain loot
 
 ## Next Steps
 
-- **[Configure](Configuration)** - Customize all settings
-- **[Set Permissions](Permissions)** - Give players access
-- **[Create Custom Loot](Custom-Loot)** - Design your own loot tables
-- **[Learn Commands](Commands)** - Master all commands
+- **[Configure](https://github.com/Fragmer2/ChestSpawn/wiki/Configuration.md)** - Customize all settings
+- **[Set Permissions](https://github.com/Fragmer2/ChestSpawn/wiki/Permissions.md)** - Give players access
+- **[Create Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md)** - Design your own loot tables
+- **[Learn Commands](https://github.com/Fragmer2/ChestSpawn/wiki/Commands.md)** - Master all commands
 
 ## Updating
 
