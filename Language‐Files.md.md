@@ -10,16 +10,16 @@ SpawnChestPlugin supports 10 languages with full localization. All messages, com
 
 | Code | Language | Status |
 |------|----------|--------|
-| `en` | English | ✅ Complete |
-| `ru` | Russian (Русский) | ✅ Complete |
-| `ua` | Ukrainian (Українська) | ✅ Complete |
-| `es` | Spanish (Español) | ✅ Complete |
-| `de` | German (Deutsch) | ✅ Complete |
-| `fr` | French (Français) | ✅ Complete |
-| `zh` | Chinese (中文) | ✅ Complete |
-| `pt` | Portuguese (Português) | ✅ Complete |
-| `pl` | Polish (Polski) | ✅ Complete |
-| `it` | Italian (Italiano) | ✅ Complete |
+| `en` | English |  Complete |
+| `ru` | Russian (Русский) |  Complete |
+| `ua` | Ukrainian (Українська) |  Complete |
+| `es` | Spanish (Español) |  Complete |
+| `de` | German (Deutsch) |  Complete |
+| `fr` | French (Français) |  Complete |
+| `zh` | Chinese (中文) |  Complete |
+| `pt` | Portuguese (Português) |  Complete |
+| `pl` | Polish (Polski) |  Complete |
+| `it` | Italian (Italiano) |  Complete |
 
 ---
 
@@ -212,7 +212,7 @@ Reload:
 
 ### 1. Keep Placeholders
 
-**✅ CORRECT:**
+** CORRECT:**
 ```yaml
 # English
 opened: "§aYou opened a %tier% chest!"
@@ -221,7 +221,7 @@ opened: "§aYou opened a %tier% chest!"
 opened: "§aВы открыли %tier% сундук!"
 ```
 
-**❌ WRONG:**
+** WRONG:**
 ```yaml
 # Russian (missing placeholder)
 opened: "§aВы открыли сундук!"
@@ -231,7 +231,7 @@ opened: "§aВы открыли сундук!"
 
 ### 2. Preserve Color Codes
 
-**✅ CORRECT:**
+** CORRECT:**
 ```yaml
 # English
 spawn-title: "§6§lChest Spawned!"
@@ -240,7 +240,7 @@ spawn-title: "§6§lChest Spawned!"
 spawn-title: "§6§l¡Cofre Apareció!"
 ```
 
-**❌ WRONG:**
+** WRONG:**
 ```yaml
 # Spanish (removed colors)
 spawn-title: "¡Cofre Apareció!"
@@ -551,5 +551,5 @@ Want to help translate? Submit a pull request!
 - GitHub Discussions
 
 **Report translation errors:**
-- GitHub Issues (tag: translation)
+- [GitHub Issues] (https://github.com/Fragmer2/ChestSpawn/issues)
 - Include language code + message key
