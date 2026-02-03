@@ -1,4 +1,4 @@
-# 🎮 Commands Reference
+#  Commands Reference
 
 ## Player Commands
 
@@ -11,7 +11,7 @@
 ```
 **Output:**
 ```
-⏰ Next chest will spawn in 5 minutes and 23 seconds
+ Next chest will spawn in 5 minutes and 23 seconds
 ```
 
 ---
@@ -26,13 +26,13 @@
 **Output:**
 ```
 ━━━━━━━ Your Statistics ━━━━━━━
-📦 Chests Opened: 47
-   ├─ Common: 25
-   ├─ Rare: 18
-   └─ Legendary: 4
-⭐ Legendary Items Found: 3
-⚔️ Guardians Killed: 12
-🍎 Summoner Apples Used: 2
+ Chests Opened: 47
+  ├─ Common: 25
+  ├─ Rare: 18
+  └─ Legendary: 4
+ Legendary Items Found: 3
+ Guardians Killed: 12
+ Summoner Apples Used: 2
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -48,7 +48,7 @@
 ```
 **Output:**
 ```
-🏆 Top 10 Chest Hunters 🏆
+ Top 10 Chest Hunters 
 1. Player1 - 156 chests
 2. Player2 - 142 chests
 3. Player3 - 98 chests
@@ -67,11 +67,11 @@
 **Output:**
 ```
 ━━━━━━━ Item Cooldowns ━━━━━━━
-⚔️ Dragon Slayer Sword: Ready
-⛏️ Master Pickaxe: 12s left
-🪓 Titan Axe (Combat): Ready
-🪓 Titan Axe (Tree): 4s left
-🏹 Guardian Bow: Ready
+ Dragon Slayer Sword: Ready
+ Master Pickaxe: 12s left
+ Titan Axe (Combat): Ready
+ Titan Axe (Tree): 4s left
+ Guardian Bow: Ready
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
