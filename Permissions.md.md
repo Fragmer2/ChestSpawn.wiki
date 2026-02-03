@@ -1,4 +1,4 @@
-# 🔐 Permissions Reference
+#  Permissions Reference
 
 ## Overview
 
@@ -203,7 +203,7 @@ spawnchest.*
 ```
 **Grants:** All plugin permissions
 
-**⚠️ Warning:** Only give to trusted admins!
+** Warning:** Only give to trusted admins!
 
 ---
 
@@ -303,11 +303,11 @@ Remove permission:
 
 ## Security Recommendations
 
-1. ✅ **Never give `spawnchest.*` to regular players**
-2. ✅ **Limit `spawnchest.admin` to trusted staff**
-3. ✅ **Use `spawnchest.giveapple` carefully** - apples can spam chests
-4. ✅ **Monitor `/getlegendaryitems` usage** - very powerful items
-5. ✅ **Keep `spawnchest.config` for admins only**
+1.  **Never give `spawnchest.*` to regular players**
+2.  **Limit `spawnchest.admin` to trusted staff**
+3.  **Use `spawnchest.giveapple` carefully** - apples can spam chests
+4.  **Monitor `/getlegendaryitems` usage** - very powerful items
+5.  **Keep `spawnchest.config` for admins only**
 
 ---
 
