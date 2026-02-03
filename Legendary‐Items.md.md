@@ -1,4 +1,4 @@
-# ⚔️ Legendary Items Guide
+#  Legendary Items Guide
 
 ## Overview
 
@@ -6,7 +6,7 @@ Legendary items are powerful weapons and tools with unique abilities. They can b
 
 ---
 
-## 🗡️ Dragon Slayer Sword
+##  Dragon Slayer Sword
 
 **Base Item:** Netherite Sword  
 **Tier:** Legendary  
@@ -57,7 +57,7 @@ legendary-items:
 
 ---
 
-## ⛏️ Master Pickaxe
+##  Master Pickaxe
 
 **Base Item:** Netherite Pickaxe  
 **Tier:** Legendary  
@@ -110,7 +110,7 @@ legendary-items:
 
 ---
 
-## 🪓 Titan Axe
+##  Titan Axe
 
 **Base Item:** Netherite Axe  
 **Tier:** Legendary  
@@ -168,7 +168,7 @@ legendary-items:
 
 ---
 
-## 🏹 Guardian Bow
+##  Guardian Bow
 
 **Base Item:** Bow  
 **Tier:** Legendary  
@@ -222,7 +222,7 @@ legendary-items:
 
 ---
 
-## 🏔️ Void Shovel
+##  Void Shovel
 
 **Base Item:** Netherite Shovel  
 **Tier:** Legendary  
@@ -274,7 +274,7 @@ legendary-items:
 
 ---
 
-## ⚡ Storm Hammer
+##  Storm Hammer
 
 **Base Item:** Netherite Axe  
 **Tier:** Legendary  
@@ -332,7 +332,7 @@ legendary-items:
 
 ---
 
-## 🔱 Poseidon's Trident
+##  Poseidon's Trident
 
 **Base Item:** Trident  
 **Tier:** Legendary  
@@ -386,7 +386,7 @@ legendary-items:
 
 ---
 
-## 🪶 Phoenix Feather
+##  Phoenix Feather
 
 **Base Item:** Feather  
 **Tier:** Legendary  
@@ -437,7 +437,7 @@ legendary-items:
 
 ---
 
-## 📖 Wisdom Book
+##  Wisdom Book
 
 **Base Item:** Enchanted Book  
 **Tier:** Legendary  
@@ -493,7 +493,7 @@ legendary-items:
 
 ---
 
-## 🍎 Summoner Apple
+##  Summoner Apple
 
 **Base Item:** Golden Apple  
 **Tier:** Special  
