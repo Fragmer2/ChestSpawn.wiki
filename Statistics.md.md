@@ -1,4 +1,4 @@
-# 📊 Statistics & Achievements System
+#  Statistics & Achievements System
 
 ## Overview
 
@@ -91,17 +91,17 @@ current-xp: 5500
 **Output:**
 ```
 ━━━━━━━ Your Statistics ━━━━━━━
-📦 Chests Opened: 47
-   ├─ Common: 25
-   ├─ Rare: 18
-   └─ Legendary: 4
+ Chests Opened: 47
+  ├─ Common: 25
+  ├─ Rare: 18
+  └─ Legendary: 4
 
-⭐ Legendary Items Found: 3
-⚔️ Guardians Killed: 12
-🍎 Summoner Apples Used: 2
+ Legendary Items Found: 3
+ Guardians Killed: 12
+ Summoner Apples Used: 2
 
-💎 Total XP: 5,500
-🏆 Achievements: 8/15 unlocked
+ Total XP: 5,500
+ Achievements: 8/15 unlocked
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
@@ -116,17 +116,17 @@ current-xp: 5500
 
 **Output:**
 ```
-🏆 Top 10 Chest Hunters 🏆
+ Top 10 Chest Hunters 
 
-1. 🥇 Player1 - 156 chests
-2. 🥈 Player2 - 142 chests
-3. 🥉 Player3 - 98 chests
-4. Player4 - 87 chests
-5. Player5 - 76 chests
-6. Player6 - 65 chests
-7. Player7 - 54 chests
-8. Player8 - 43 chests
-9. Player9 - 32 chests
+1.     Player1 - 156 chests
+2.    Player2 - 142 chests
+3.   Player3 - 98 chests
+4.  Player4 - 87 chests
+5.  Player5 - 76 chests
+6.  Player6 - 65 chests
+7.  Player7 - 54 chests
+8.  Player8 - 43 chests
+9.  Player9 - 32 chests
 10. Player10 - 28 chests
 
 Your rank: #4 (87 chests)
@@ -144,7 +144,7 @@ Players unlock achievements by completing specific tasks. Each achievement grant
 
 ### Achievement List
 
-#### 🎁 First Chest
+####  First Chest
 **Task:** Open your first chest  
 **XP Reward:** 100  
 **Unlocks:** Automatically when opening any chest
@@ -158,98 +158,98 @@ achievements:
 
 ---
 
-#### 🏆 Treasure Hunter
+####  Treasure Hunter
 **Task:** Open 10 chests (any tier)  
 **XP Reward:** 500  
 **Requirement:** 10 total chests
 
 ---
 
-#### 💎 Rare Collector
+####  Rare Collector
 **Task:** Open 5 Rare chests  
 **XP Reward:** 300  
 **Requirement:** 5 rare chests
 
 ---
 
-#### ⭐ Chest Master
+####  Chest Master
 **Task:** Open 50 chests (any tier)  
 **XP Reward:** 1000  
 **Requirement:** 50 total chests
 
 ---
 
-#### 🌟 Legendary Finder
+####  Legendary Finder
 **Task:** Open your first Legendary chest  
 **XP Reward:** 2000  
 **Requirement:** 1 legendary chest
 
 ---
 
-#### 🗡️ Legendary Collector
+####  Legendary Collector
 **Task:** Find 5 different legendary items  
 **XP Reward:** 3000  
 **Requirement:** 5 unique legendary items
 
 ---
 
-#### ⚔️ Guardian Slayer
+####  Guardian Slayer
 **Task:** Kill 10 guardians  
 **XP Reward:** 1500  
 **Requirement:** 10 guardian kills
 
 ---
 
-#### 🛡️ Guardian Destroyer
+####  Guardian Destroyer
 **Task:** Kill 50 guardians  
 **XP Reward:** 5000  
 **Requirement:** 50 guardian kills
 
 ---
 
-#### 🍎 Apple Enthusiast
+####  Apple Enthusiast
 **Task:** Use 3 Summoner Apples  
 **XP Reward:** 800  
 **Requirement:** 3 apples consumed
 
 ---
 
-#### 💯 Century Club
+####  Century Club
 **Task:** Open 100 chests  
 **XP Reward:** 10000  
 **Requirement:** 100 total chests
 
 ---
 
-#### 🔥 Legendary Hunter
+####  Legendary Hunter
 **Task:** Open 10 Legendary chests  
 **XP Reward:** 15000  
 **Requirement:** 10 legendary chests
 
 ---
 
-#### 🌈 Item Collector
+####  Item Collector
 **Task:** Find all 9 legendary items  
 **XP Reward:** 20000  
 **Requirement:** All legendary items found
 
 ---
 
-#### ⚡ Speed Runner
+####  Speed Runner
 **Task:** Open a chest within 30 seconds of spawn  
 **XP Reward:** 5000  
 **Special:** Requires being online when chest spawns
 
 ---
 
-#### 🏰 Completionist
+####  Completionist
 **Task:** Unlock all other achievements  
 **XP Reward:** 50000  
 **Special:** Meta-achievement
 
 ---
 
-#### 🎯 Perfect Week
+####  Perfect Week
 **Task:** Open at least 1 chest every day for 7 days  
 **XP Reward:** 10000  
 **Special:** Streak-based
@@ -487,18 +487,18 @@ public void onAchievement(AchievementUnlockEvent event) {
 ```
 /achievements
 
-📊 Achievement Progress
+ Achievement Progress
 
-🎁 First Chest ✅
-🏆 Treasure Hunter - 7/10 chests
-💎 Rare Collector ✅
-⭐ Chest Master - 47/50 chests
-🌟 Legendary Finder ✅
-🗡️ Legendary Collector - 3/5 items
-⚔️ Guardian Slayer ✅
-🛡️ Guardian Destroyer - 12/50 guardians
-🍎 Apple Enthusiast - 2/3 apples
-💯 Century Club - 47/100 chests
+ First Chest complete
+ Treasure Hunter - 7/10 chests
+ Rare Collector complete
+ Chest Master - 47/50 chests
+ Legendary Finder complete
+ Legendary Collector - 3/5 items
+ Guardian Slayer complete
+ Guardian Destroyer - 12/50 guardians
+ Apple Enthusiast - 2/3 apples
+ Century Club - 47/100 chests
 
 Progress: 8/15 unlocked (53%)
 ```
