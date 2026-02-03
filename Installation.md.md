@@ -12,9 +12,9 @@
 ### 1. Download the Plugin
 
 Download the latest `SpawnChestPlugin-X.X.X.jar` from:
-- [SpigotMC](your-spigot-url)
-- [GitHub Releases](your-github-url/releases)
-- [Modrinth](your-modrinth-url)
+- [SpigotMC](https://www.spigotmc.org/resources/chest-spawn.132335/)
+- [GitHub Releases](https://github.com/Fragmer2/ChestSpawn)
+- [Modrinth](https://modrinth.com/plugin/chest-spawn)
 
 ### 2. Install the Plugin
 
