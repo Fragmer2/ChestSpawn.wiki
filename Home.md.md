@@ -13,7 +13,7 @@ SpawnChestPlugin is an advanced Minecraft plugin that spawns treasure chests at 
 - ** Random Chest Spawning** - Chests spawn automatically at configurable intervals
 - ** Three Tier System** - Common, Rare, and Legendary chests with different loot
 - ** Guardian Protection** - Mobs spawn to guard the chests
-- **⚔️ 9 Legendary Items** - Unique weapons and tools with special abilities
+- ** 9 Legendary Items** - Unique weapons and tools with special abilities
 - ** Custom Loot System** - Create your own loot tables with GUI editor
 - ** 10 Languages** - Full localization support
 - ** Statistics & Achievements** - Track player progress
