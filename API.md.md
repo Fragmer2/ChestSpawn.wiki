@@ -1,4 +1,4 @@
-# 🔌 Developer API Documentation
+#  Developer API Documentation
 
 ## Overview
 
@@ -694,12 +694,12 @@ public void onChestSpawn(ChestSpawnEvent event) {
 
 ### 3. Don't Block Main Thread
 ```java
-// ❌ BAD - blocking
+//  BAD - blocking
 player.sendMessage("Loading...");
 List<ItemStack> loot = generateComplexLoot(); // Takes 5 seconds
 inventory.setContents(loot.toArray(new ItemStack[0]));
 
-// ✅ GOOD - async
+//  GOOD - async
 player.sendMessage("Loading...");
 Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
     List<ItemStack> loot = generateComplexLoot();
@@ -726,24 +726,15 @@ if (stats != null) {
 
 ---
 
-## API Javadocs
-
-Full Javadocs available at:
-- https://your-site.com/javadocs/
-
-Generate locally:
-```bash
-mvn javadoc:javadoc
-```
 
 ---
 
 ## Support for Developers
 
 **Questions about API:**
-- GitHub Discussions
-- Discord #dev-chat
-- Email: dev@your-site.com
+- GitHub Discussions: (https://github.com/Fragmer2/ChestSpawn/pulls)
+- Discord #plugins-chat (https://discord.gg/gECH2pESRJ)
+- Email: ahapcka@gmail.com
 
 **Contributing:**
 - Fork repository
