@@ -1,4 +1,4 @@
-# 🎨 Custom Loot System Guide
+#  Custom Loot System Guide
 
 ## Overview
 
@@ -60,7 +60,7 @@ Opens a GUI with 3 chest tier icons:
 
 ## Control Buttons
 
-### 🎲 Chest Type Toggle
+###  Chest Type Toggle
 **Location:** Slot 1 (second from left)
 
 **Function:** Switch between Single (27 slots) and Double (54 slots) chest
@@ -86,7 +86,7 @@ After: Single chest with 18 items
 
 ---
 
-### 📄 Item Fraction Display
+###  Item Fraction Display
 **Location:** Slot 4 (center)
 
 **Shows:** Current drop rate setting
@@ -102,7 +102,7 @@ After: Single chest with 18 items
 
 ---
 
-### ◀ Fraction Decrease
+###  Fraction Decrease
 **Location:** Slot 3 (left of display)
 
 **Function:** Reduce fraction (fewer items)
@@ -118,7 +118,7 @@ All → 1/2 → 1/3 → 1/4 → 1/5 → 1/6 → 1/7 → 1/8 → 1/9 → 1/10
 
 ---
 
-### ▶ Fraction Increase
+###  Fraction Increase
 **Location:** Slot 5 (right of display)
 
 **Function:** Increase fraction (more items)
@@ -134,7 +134,7 @@ All → 1/2 → 1/3 → 1/4 → 1/5 → 1/6 → 1/7 → 1/8 → 1/9 → 1/10
 
 ---
 
-### 💾 Save & Enable
+###  Save & Enable
 **Location:** Slot 6
 
 **Function:** Save items and enable custom loot
@@ -158,7 +158,7 @@ All → 1/2 → 1/3 → 1/4 → 1/5 → 1/6 → 1/7 → 1/8 → 1/9 → 1/10
 
 ---
 
-### ⬅ Back
+###  Back
 **Location:** Slot 7
 
 **Function:** Return to main menu without saving
@@ -172,7 +172,7 @@ All → 1/2 → 1/3 → 1/4 → 1/5 → 1/6 → 1/7 → 1/8 → 1/9 → 1/10
 
 ---
 
-### 🚫 Reset
+###  Reset
 **Location:** Slot 8
 
 **Function:** Clear all items and disable custom loot
@@ -215,7 +215,7 @@ All → 1/2 → 1/3 → 1/4 → 1/5 → 1/6 → 1/7 → 1/8 → 1/9 → 1/10
 **Appearance:**
 ```
 ┌─────────────────────────────────────┐
-│         [🔴 LAST CHANCE!]           │
+│         [ LAST CHANCE!]           │
 │                                     │
 │   Tier: Common                      │
 │   Items to delete: 25               │
@@ -238,11 +238,11 @@ All → 1/2 → 1/3 → 1/4 → 1/5 → 1/6 → 1/7 → 1/8 → 1/9 → 1/10
 
 ### What Gets Reset
 
-✅ **Deleted:**
+ **Deleted:**
 - All items in loot table
 - Custom loot enabled status
 
-✅ **Preserved:**
+ **Preserved:**
 - Chest type (single/double)
 - Item fraction setting
 
@@ -277,13 +277,13 @@ After Reset:
 4. Click Save
 
 ### Item Properties Preserved
-- ✅ Item type and amount
-- ✅ Enchantments
-- ✅ Custom names
-- ✅ Lore (description)
-- ✅ Custom model data
-- ✅ All NBT data
-- ✅ Durability/damage
+-  Item type and amount
+-  Enchantments
+-  Custom names
+-  Lore (description)
+-  Custom model data
+-  All NBT data
+-  Durability/damage
 
 **Example:**
 ```
@@ -399,7 +399,7 @@ Instead:
 
 ### 3. Mix Item Types
 ```
-✅ Good mix:
+ Good mix:
   - Weapons (3-5 items)
   - Armor (4-6 items)
   - Tools (3-5 items)
@@ -407,7 +407,7 @@ Instead:
   - Blocks (5-10 items)
   - Potions (3-5 items)
 
-❌ Bad mix:
+ Bad mix:
   - Only weapons (boring)
   - Only diamonds (too OP)
 ```
@@ -662,7 +662,7 @@ legendary:
   items: [...]
 ```
 
-**⚠️ Warning:** Manual editing is complex! Use GUI instead.
+** Warning:** Manual editing is complex! Use GUI instead.
 
 ---
 
