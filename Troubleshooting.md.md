@@ -1,4 +1,4 @@
-# 🔧 Troubleshooting Guide
+#  Troubleshooting Guide
 
 ## Common Issues & Solutions
 
@@ -103,8 +103,8 @@ chmod 755 SpawnChestPlugin/
 ```
 
 **If shows time:**
-- ✅ Plugin working
-- ⏰ Wait for timer
+-  Plugin working
+-  Wait for timer
 - Or use `/chestnow` to test
 
 **If shows error:**
@@ -118,7 +118,7 @@ chmod 755 SpawnChestPlugin/
 ```
 
 **If shows `[]` (empty):**
-- Spawns in ALL worlds ✅
+- Spawns in ALL worlds 
 
 **If shows specific worlds:**
 ```
@@ -305,10 +305,10 @@ legendary-items:
 #### Step 5: Verify Item is Legendary
 
 **Check item has:**
-- ✅ Custom name with color codes
-- ✅ Lore (description)
-- ✅ High-level enchantments
-- ✅ Glowing effect (Unbreaking enchant)
+-  Custom name with color codes
+-  Lore (description)
+-  High-level enchantments
+-  Glowing effect (Unbreaking enchant)
 
 **If missing:**
 - Item is fake/copied
@@ -321,13 +321,13 @@ legendary-items:
 #### Phoenix Feather Not Resurrecting
 
 **Checklist:**
-1. ✅ Feather in inventory when died?
-2. ✅ Resurrection enabled in config?
+1.  Feather in inventory when died?
+2.  Resurrection enabled in config?
 ```
 /chestconfig get legendary-items.phoenix-feather.resurrection
 ```
-3. ✅ Not killed by `/kill` command? (doesn't protect)
-4. ✅ Not in creative mode?
+3.  Not killed by `/kill` command? (doesn't protect)
+4.  Not in creative mode?
 
 **Test:**
 ```
@@ -342,13 +342,13 @@ legendary-items:
 #### Guardian Bow Not Homing
 
 **Checklist:**
-1. ✅ Homing enabled?
+1.  Homing enabled?
 ```
 /chestconfig get legendary-items.guardian-bow.homing-arrows
 ```
-2. ✅ Targets within 5 blocks of arrow?
-3. ✅ Not targeting players (if PvP protection on)?
-4. ✅ Targets are mobs (not armor stands)?
+2.  Targets within 5 blocks of arrow?
+3.  Not targeting players (if PvP protection on)?
+4.  Targets are mobs (not armor stands)?
 
 **Test:**
 ```
@@ -363,13 +363,13 @@ legendary-items:
 
 **Check ore type:**
 
-**✅ Auto-smelts:**
+** Auto-smelts:**
 - Iron Ore → Iron Ingot
 - Gold Ore → Gold Ingot
 - Copper Ore → Copper Ingot
 - Ancient Debris → Netherite Scrap
 
-**❌ Does NOT auto-smelt:**
+** Does NOT auto-smelt:**
 - Diamond Ore (already drops item)
 - Emerald Ore (already drops item)
 - Coal Ore (already drops item)
@@ -387,13 +387,13 @@ Should be `true`.
 #### Void Shovel Not Digging 3x3
 
 **Checklist:**
-1. ✅ Holding SHIFT while breaking block?
-2. ✅ Breaking diggable block (dirt/sand/gravel)?
-3. ✅ Area digging enabled?
+1.  Holding SHIFT while breaking block?
+2.  Breaking diggable block (dirt/sand/gravel)?
+3.  Area digging enabled?
 ```
 /chestconfig get legendary-items.void-shovel.area-dig-enabled
 ```
-4. ✅ Not on cooldown?
+4.  Not on cooldown?
 
 **Test:**
 ```
@@ -638,7 +638,7 @@ Chests Opened: 7
 ```
 
 **For "Treasure Hunter" (10 chests):**
-- Not unlocked yet (need 3 more) ✅ NORMAL
+- Not unlocked yet (need 3 more)  NORMAL
 
 ---
 
@@ -785,7 +785,7 @@ rm lang/ru.yml
 
 1. **Clicking control buttons** instead of chest area
    - Bottom row = buttons (protected)
-   - Upper rows = item area ✅
+   - Upper rows = item area 
 
 2. **Chest full**
    - Single chest: 18 slots max
@@ -801,12 +801,12 @@ rm lang/ru.yml
 
 **Checklist:**
 
-1. ✅ Using LEFT click?
+1.  Using LEFT click?
    - Right click doesn't work
    - Shift-click doesn't work
    - Only LEFT click
 
-2. ✅ Clicking correct slot?
+2.  Clicking correct slot?
    - Slot 1: Chest type
    - Slot 3: Decrease fraction
    - Slot 5: Increase fraction
@@ -814,7 +814,7 @@ rm lang/ru.yml
    - Slot 7: Back
    - Slot 8: Reset
 
-3. ✅ GUI still open?
+3.  GUI still open?
    - Don't close and reopen mid-action
 
 ---
@@ -824,11 +824,11 @@ rm lang/ru.yml
 **Expected behavior:**
 
 **Single → Double:**
-- All items transfer ✅
+- All items transfer 
 
 **Double → Single:**
 - First 18 items stay
-- Excess items DROP AT YOUR FEET ✅
+- Excess items DROP AT YOUR FEET 
 - Check ground!
 
 **Not a bug!** This is intended.
@@ -844,7 +844,7 @@ rm lang/ru.yml
 3. Second menu opens → click CONFIRM (slot 11)
 
 **If cancelled early:**
-- Nothing happens ✅
+- Nothing happens 
 - This is safety feature
 
 ---
@@ -912,27 +912,29 @@ guardians:
 
 **Priority order:**
 
-1. **📖 Read documentation** (you're here!)
+1. ** Read documentation** (you're here!)
    - Check FAQ
    - Check Troubleshooting (this page)
 
-2. **🔍 Search existing issues**
+2. ** Search existing issues**
    - GitHub Issues search
    - Someone may have same problem
 
-3. **💬 Ask community**
-   - Discord server
+3. ** Ask community**
+   - Discord server 
+   - **Discord:** [Join our Discord](https://discord.gg/cgwAMXDcyh)
    - SpigotMC thread
 
-4. **🐛 Report bug**
+4. ** Report bug**
    - GitHub Issues (new issue)
+   - **Issues:** [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)
    - Include all info from above
 
 ---
 
 ### Example Bug Report (Good)
 ```
-**Plugin Version:** 4.1.5
+**Plugin Version:** 4.2
 **Server:** Paper 1.20.4
 **Java:** 17.0.8
 
@@ -1054,13 +1056,13 @@ java -Xms2G -Xmx4G -jar paper.jar
 - https://github.com/[your-repo]/issues
 
 **Include:**
-1. ✅ Plugin version
-2. ✅ Server version
-3. ✅ Full console error
-4. ✅ Config excerpt
-5. ✅ Steps to reproduce
+1.  Plugin version
+2.  Server version
+3.  Full console error
+4.  Config excerpt
+5.  Steps to reproduce
 
 **Don't include:**
-- ❌ "It doesn't work" (too vague)
-- ❌ Screenshots of code (use text)
-- ❌ Entire config.yml (use pastebin)
+-  "It doesn't work" (too vague)
+-  Screenshots of code (use text)
+-  Entire config.yml (use pastebin)
