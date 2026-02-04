@@ -107,4 +107,4 @@ If chest doesn't spawn:
 - Check `/nextchest` - how much time remaining?
 - Check enabled worlds in config
 - Check console for errors
-- See [Troubleshooting](Troubleshooting) page
+- See [Troubleshooting](https://github.com/Fragmer2/ChestSpawn/wiki/Troubleshooting.md) page
