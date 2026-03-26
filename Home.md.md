@@ -58,4 +58,4 @@ This plugin is released under MIT
 
 **Last Updated:** February 2026  
 **Plugin Version:** 4.2  
-**Minecraft Version:** 1.18 - 1.20.6
+**Minecraft Version:** 1.18 - 1.21.11
