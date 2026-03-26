@@ -1,7 +1,7 @@
 # SpawnChestPlugin - Complete Documentation
 
 ![Version](https://img.shields.io/badge/version-4.2-blue)
-![Minecraft](https://img.shields.io/badge/minecraft-1.18--1.20.6-green)
+![Minecraft](https://img.shields.io/badge/minecraft-1.18--1.21.11-green)
 ![Language](https://img.shields.io/badge/languages-10-orange)
 
 ## Welcome!
