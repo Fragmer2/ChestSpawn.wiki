@@ -18,8 +18,8 @@ Yes. Free and open source under MIT.
 ---
 
 ### Q: Where can I get support?
-- [[GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)](https://github.com/Fragmer2/ChestSpawn/issues) — bug reports
-- [[Discord](https://discord.gg/AAZkJBPeva)](https://discord.gg/AAZkJBPeva) — quick help and community
+- [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues) — bug reports
+- [Discord](https://discord.gg/AAZkJBPeva) — quick help and community
 
 ---
 
@@ -325,7 +325,7 @@ Yes. Version 4.4 handles Mojang's new versioning scheme automatically. No change
 ### Q: How do I report a bug?
 1. Search existing issues first
 2. Include: Minecraft version, plugin version, server software, console error, steps to reproduce
-3. Submit at [[GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)](https://github.com/Fragmer2/ChestSpawn/issues)
+3. Submit at [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)
 
 ### Q: Is source code available?
-Yes — [[GitHub](https://github.com/Fragmer2/ChestSpawn)](https://github.com/Fragmer2/ChestSpawn). Open source under MIT.
+Yes — [GitHub](https://github.com/Fragmer2/ChestSpawn). Open source under MIT.
