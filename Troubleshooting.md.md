@@ -197,7 +197,7 @@ Console output:
 java -version
 ```
 
-Error `UnsupportedClassVersionError` → upgrade Java. Download from [[Adoptium](https://adoptium.net/)](https://adoptium.net/).
+Error `UnsupportedClassVersionError` → upgrade Java. Download from [Adoptium](https://adoptium.net/).
 
 **Check server software** — Vanilla does not support plugins. Use Spigot, Paper, or Purpur.
 
@@ -238,7 +238,7 @@ settings:
       lava:  true
 ```
 
-**YAML error** — malformed config prevents loading. Validate at [[yamllint.com](http://www.yamllint.com/)](http://www.yamllint.com/), fix the reported line, then `/reloadchestconfig`.
+**YAML error** — malformed config prevents loading. Validate at [yamllint.com](http://www.yamllint.com/), fix the reported line, then `/reloadchestconfig`.
 
 Common YAML mistakes:
 ```yaml
@@ -430,8 +430,8 @@ Before asking, gather:
 4. Relevant config section
 
 **Support channels:**
-- [[Discord](https://discord.gg/AAZkJBPeva)](https://discord.gg/AAZkJBPeva) — quick help
-- [[GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)](https://github.com/Fragmer2/ChestSpawn/issues) — bug reports
+- [Discord](https://discord.gg/AAZkJBPeva) — quick help
+- [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues) — bug reports
 
 **Good bug report:**
 ```
