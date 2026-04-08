@@ -177,7 +177,7 @@ Resets the timer so a chest spawns in approximately 10 seconds. Useful for quick
 **Aliases:** `/customloot`, `/chestloot`, `/editloot`  
 **Permission:** `spawnchest.admin`
 
-Opens the custom loot GUI editor. See the [[Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md)](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md) wiki page for full details.
+Opens the custom loot GUI editor. See the [Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md) wiki page for full details.
 
 ---
 
