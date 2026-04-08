@@ -342,8 +342,8 @@ if (stats == null) stats = new PlayerStats(uuid);
 
 ## Support
 
-- [[GitHub Discussions](https://github.com/Fragmer2/ChestSpawn/discussions)](https://github.com/Fragmer2/ChestSpawn/discussions)
-- [[Discord](https://discord.gg/AAZkJBPeva)](https://discord.gg/AAZkJBPeva)
-- Pull requests welcome — [[GitHub](https://github.com/Fragmer2/ChestSpawn)](https://github.com/Fragmer2/ChestSpawn)
+- [GitHub Discussions](https://github.com/Fragmer2/ChestSpawn/discussions)
+- [Discord](https://discord.gg/AAZkJBPeva)
+- Pull requests welcome — [GitHub](https://github.com/Fragmer2/ChestSpawn)
 
 **License:** MIT
