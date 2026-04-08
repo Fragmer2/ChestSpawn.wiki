@@ -392,7 +392,7 @@ custom-potions:
   enabled: true
 ```
 
-Individual potions are configured in the `custom-potions.potions` section. See [[Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md)](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md) for details.
+Individual potions are configured in the `custom-potions.potions` section. See [Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md) for details.
 
 ---
 
