@@ -285,5 +285,5 @@ Typo in the placeholder — check spelling exactly: `%tier%` not `%Tier%` or `%t
 
 ## Questions?
 
-- Discord — `#translations` channel
-- [[GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)](https://github.com/Fragmer2/ChestSpawn/issues) — include the language code and message key
+- [Discord](https://discord.gg/3qm57rAB6v) — `#plugin-faq` channel
+- [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues) — include the language code and message key
