@@ -155,9 +155,9 @@ settings:
 
 Get the latest `SpawnChestPlugin-X.X.X.jar` from any of these:
 
-- [[Modrinth](https://modrinth.com/plugin/chest-spawn)](https://modrinth.com/plugin/chest-spawn)
-- [[SpigotMC](https://www.spigotmc.org/resources/chest-spawn.132335/)](https://www.spigotmc.org/resources/chest-spawn.132335/)
-- [[GitHub Releases](https://github.com/Fragmer2/ChestSpawn/releases)](https://github.com/Fragmer2/ChestSpawn/releases)
+- [Modrinth](https://modrinth.com/plugin/chest-spawn)
+- [SpigotMC](https://www.spigotmc.org/resources/chest-spawn.132335/)
+- [GitHub Releases](https://github.com/Fragmer2/ChestSpawn/releases)
 
 ---
 
@@ -312,8 +312,8 @@ No setup needed — the plugin detects them automatically at startup and skips c
 
 ## Next Steps
 
-- [[Configuration](https://github.com/Fragmer2/ChestSpawn/wiki/Configuration.md)](https://github.com/Fragmer2/ChestSpawn/wiki/Configuration.md) — all config options explained
-- [[Commands](https://github.com/Fragmer2/ChestSpawn/wiki/Commands.md)](https://github.com/Fragmer2/ChestSpawn/wiki/Commands.md) — complete command reference
-- [[Permissions](https://github.com/Fragmer2/ChestSpawn/wiki/Permissions.md)](https://github.com/Fragmer2/ChestSpawn/wiki/Permissions.md) — permission nodes
-- [[Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md)](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md) — GUI loot editor guide
-- [[FAQ](https://github.com/Fragmer2/ChestSpawn/wiki/FAQ.md)](https://github.com/Fragmer2/ChestSpawn/wiki/FAQ.md) — common questions
+- [Configuration](https://github.com/Fragmer2/ChestSpawn/wiki/Configuration.md) — all config options explained
+- [Commands](https://github.com/Fragmer2/ChestSpawn/wiki/Commands.md) — complete command reference
+- [Permissions](https://github.com/Fragmer2/ChestSpawn/wiki/Permissions.md) — permission nodes
+- [Custom Loot](https://github.com/Fragmer2/ChestSpawn/wiki/Custom%E2%80%90Loot.md) — GUI loot editor guide
+- [FAQ](https://github.com/Fragmer2/ChestSpawn/wiki/FAQ.md) — common questions
