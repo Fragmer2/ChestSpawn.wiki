@@ -1,1068 +1,452 @@
-#  Troubleshooting Guide
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Troubleshooting</h1>
+<h2>Plugin Not Loading</h2>
+<p><strong>Check Java version</strong> — must be 17 or newer:</p>
+<pre><code class="language-bash">java -version
+</code></pre>
+<p>Error <code>UnsupportedClassVersionError</code> → upgrade Java. Download from <a href="https://adoptium.net/">Adoptium</a>.</p>
+<p><strong>Check server software</strong> — Vanilla does not support plugins. Use Spigot, Paper, or Purpur.</p>
+<p><strong>Corrupted JAR</strong> — if file is 0 KB or download was interrupted, delete and re-download.</p>
+<p><strong>Linux permissions:</strong></p>
+<pre><code class="language-bash">chmod 644 plugins/SpawnChestPlugin*.jar
+chmod 755 plugins/SpawnChestPlugin/
+</code></pre>
+<hr>
+<h2>Chests Not Spawning</h2>
+<p>Run these in order:</p>
+<pre><code>/nextchest          # is the timer still counting?
+/chestnow           # force spawn — does it work?
+/testchestzone      # do the sample coordinates look valid?
+/chestconfig get settings.enabled-worlds
+</code></pre>
+<p><strong>World not in list</strong> — add it:</p>
+<pre><code>/chestconfig set settings.enabled-worlds [world,your_world]
+</code></pre>
+<p><strong>No valid location found</strong> — spawn zone may be too small or all surfaces excluded:</p>
+<pre><code class="language-yaml">settings:
+  spawn-zone:
+    min-distance: 200
+    max-distance: 5000
+    exclude-surfaces:
+      water: true
+      lava:  true
+</code></pre>
+<p><strong>YAML error</strong> — malformed config prevents loading. Validate at <a href="http://www.yamllint.com/">yamllint.com</a>, fix the reported line, then <code>/reloadchestconfig</code>.</p>
+<p>Common YAML mistakes:</p>
+<pre><code class="language-yaml"># Wrong — tab indentation
+	spawn-interval-seconds: 600
 
-## Common Issues & Solutions
+# Wrong — missing space after colon
+enabled:true
 
----
+# Correct
+enabled: true
+spawn-interval-seconds: 600
+</code></pre>
+<hr>
+<h2>Batch Spawn (3 chests configured, fewer spawn)</h2>
+<p>Check <code>chest-count-per-interval</code>:</p>
+<pre><code>/chestconfig get settings.chest-count-per-interval
+</code></pre>
+<p>If the second or third chest shows "Spawn in progress" warning in console, the batch queue is competing with itself. This is fixed in 4.4 — update if using an older version.</p>
+<hr>
+<h2>Legendary Items Not Working</h2>
+<pre><code>/chestconfig get legendary-items.enabled
+/chestconfig get legendary-items.&lt;item&gt;.enabled
+/cooldowns
+/chestconfig get abilities.pvp-protection
+</code></pre>
+<p>If <code>pvp-protection: true</code>, abilities do not trigger against other players — this is intentional.</p>
+<p><strong>Phoenix Feather not resurrecting</strong> — must be in inventory when death occurs. Killed by <code>/kill</code> is not protected.</p>
+<p><strong>Master Pickaxe not smelting</strong> — works on Iron, Gold, Copper, Ancient Debris only. Diamond/Emerald/Coal drop normally.</p>
+<p><strong>Void Shovel not digging 3×3</strong> — must hold <strong>Shift</strong> while breaking a diggable block.</p>
+<p><strong>Guardian Bow not homing</strong> — targets must be within <code>homing-range</code> blocks of the arrow, and <code>homing-arrows: true</code> must be set.</p>
+<hr>
+<h2>Custom Loot Not Appearing</h2>
+<ol>
+<li>Run <code>/putintothechest</code> — is the tier shown as <strong>enabled</strong> (green)?</li>
+<li>Are there items saved? Check the item count in the main menu.</li>
+<li>Is the fraction too low? 1/10 of 5 items = 0–1 items per chest.</li>
+<li>Is the correct tier spawning? Configure all three tiers or adjust chest chances.</li>
+</ol>
+<hr>
+<h2>Pre-Open Timer Issues</h2>
+<p><strong>Chest can be opened immediately</strong> — check <code>pre-open-timer.enabled: true</code>.</p>
+<p><strong>Countdown messages not visible to nearby players</strong> — check <code>notify-radius</code> in config (default 20 blocks).</p>
+<p><strong>Timer messages sent to entire server</strong> — update to 4.4. Messages are now radius-limited.</p>
+<hr>
+<h2>Protection Zone Not Working</h2>
+<p><strong>Blocks can still be broken near chest:</strong></p>
+<ul>
+<li>Check <code>chest-protection-zone.enabled: true</code></li>
+<li>If <code>use-worldguard: true</code> but WorldGuard isn't installed, the plugin falls back to built-in blocking — check console for errors</li>
+</ul>
+<p><strong>Zone not removed after chest opens:</strong></p>
+<ul>
+<li>This is a bug — report with server version and console output</li>
+</ul>
+<hr>
+<h2>Notifications Not Showing</h2>
+<p>Players with default permissions on restricted servers (all permissions denied) won't see announcements. Grant:</p>
+<pre><code>/lp group default permission set spawnchest.notify.spawn true
+/lp group default permission set spawnchest.notify.coordinates true
+/lp group default permission set spawnchest.notify.countdown true
+/lp group default permission set spawnchest.notify.disappear true
+/lp group default permission set spawnchest.notify.bossbar true
+</code></pre>
+<hr>
+<h2>BossBar Not Showing</h2>
+<ol>
+<li><code>features.bossbar.enabled: true</code> in config</li>
+<li>Player has <code>spawnchest.notify.bossbar</code> permission</li>
+<li>Run <code>/reloadchestconfig</code> after enabling</li>
+</ol>
+<p><strong>BossBar visible when it should be hidden</strong> — fixed in 4.4. Both <code>show-countdown</code> and <code>show-active-chest</code> must be false to hide it.</p>
+<hr>
+<h2>Statistics Not Tracking</h2>
+<pre><code>/chestconfig get statistics.enabled
+</code></pre>
+<p>Check write permissions for <code>statistics.yml</code>:</p>
+<pre><code class="language-bash">chmod 644 plugins/SpawnChestPlugin/statistics.yml
+</code></pre>
+<p>Check disk space: <code>df -h</code></p>
+<hr>
+<h2>Performance</h2>
+<p><strong>TPS drops on chest spawn:</strong></p>
+<pre><code class="language-yaml">features:
+  effects:
+    particles:         false
+    chest-beacon-beam: false
+  guardians:
+    common-count:    1
+    rare-count:      2
+    legendary-count: 3
+</code></pre>
+<p>Increase spawn interval: <code>/setchesttimer 1800</code></p>
+<p><strong>Particle error in console:</strong></p>
+<pre><code>IllegalArgumentException: missing required data class java.lang.Float
+</code></pre>
+<p>This is fixed in 4.4 — update to resolve.</p>
+<hr>
+<h2>Language / Encoding Issues</h2>
+<p><strong>Weird characters (æ, â, ë)</strong> — language file not saved as UTF-8. Open in VS Code or Notepad++ and convert encoding before saving.</p>
+<p><strong>Message shows key instead of text</strong> (e.g. <code>gui.save-button</code>) — key is missing from your language file. Add it manually or delete the file and let the plugin regenerate it.</p>
+<p><strong>Wrong language showing:</strong></p>
+<pre><code>/chestconfig set language ru
+/reloadchestconfig
+</code></pre>
+<hr>
+<h2>Commands Not Working</h2>
+<p><strong>"Unknown command"</strong> — another plugin may have the same command. Try the namespaced version:</p>
+<pre><code>/spawnchestplugin:chestnow
+</code></pre>
+<p><strong>Permission denied</strong> — check with LuckPerms:</p>
+<pre><code>/lp user &lt;player&gt; permission check spawnchest.admin
+/lp user &lt;player&gt; permission set spawnchest.admin true
+</code></pre>
+<hr>
+<h2>Console Error Reference</h2>
 
-## Issue: Plugin Not Loading
+Error | Cause | Fix
+-- | -- | --
+UnsupportedClassVersionError | Java too old | Upgrade to Java 17+
+NoClassDefFoundError | Corrupted JAR | Re-download
+InvalidConfigurationException | YAML syntax error | Validate config at yamllint.com
+IllegalArgumentException: missing required data class Float | Particle API change in 1.21.10+ | Update to 4.4
+OutOfMemoryError | Server out of RAM | Increase -Xmx in startup script
 
-### Symptoms
-- Plugin not in `/plugins` list
-- No folder created
-- Console shows errors
 
-### Solution 1: Check Java Version
+<hr>
+<h2>Getting Help</h2>
+<p>Before asking, gather:</p>
+<ol>
+<li>Plugin version — check <code>plugins/SpawnChestPlugin/</code> folder name or startup log</li>
+<li>Server version — <code>/version</code></li>
+<li>Full console error including stack trace (not a screenshot)</li>
+<li>Relevant config section</li>
+</ol>
+<p><strong>Support channels:</strong></p>
+<ul>
+<li><a href="https://discord.gg/AAZkJBPeva">Discord</a> — quick help</li>
+<li><a href="https://github.com/Fragmer2/ChestSpawn/issues">GitHub Issues</a> — bug reports</li>
+</ul>
+<p><strong>Good bug report:</strong></p>
+<pre><code>Plugin: SpawnChestPlugin 4.4
+Server: Paper 1.21.11
+Java: 21
 
-**Error:**
-```
-java.lang.UnsupportedClassVersionError: com/myplugin/SpawnChestPlugin 
-has been compiled by a more recent version of the Java Runtime
-```
+Issue: /chestnow spawns only 1 chest when chest-count-per-interval is set to 3
 
-**Fix:**
+Steps:
+1. /chestconfig set settings.chest-count-per-interval 3
+2. /chestnow
+3. Only 1 chest spawns
+
+Console output:
+[SpawnChest] Batch spawn: 3 chest(s), 5s apart.
+[SpawnChest] Spawn in progress (4s ago)   ← appears for chest 2 and 3
+</code></pre></body></html><!--EndFragment-->
+</body>
+</html># Troubleshooting
+
+## Plugin Not Loading
+
+**Check Java version** — must be 17 or newer:
 ```bash
-# Check Java version
 java -version
-
-# Should show Java 17 or newer
-# If older, update Java
 ```
 
-**Download Java 17+:**
-- OpenJDK: https://adoptium.net/
-- Oracle JDK: https://www.oracle.com/java/
+Error `UnsupportedClassVersionError` → upgrade Java. Download from [[Adoptium](https://adoptium.net/)](https://adoptium.net/).
 
----
+**Check server software** — Vanilla does not support plugins. Use Spigot, Paper, or Purpur.
 
-### Solution 2: Check Server Software
+**Corrupted JAR** — if file is 0 KB or download was interrupted, delete and re-download.
 
-**Error:**
-```
-Could not load 'plugins/SpawnChestPlugin.jar'
-```
-
-**Check server type:**
-```
-/version
-```
-
-**Should show:**
-- ✅ Spigot 1.18+
-- ✅ Paper 1.18+
-- ✅ Purpur 1.18+
-- ❌ CraftBukkit (outdated)
-- ❌ Vanilla (no plugin support)
-
-**Fix:** Upgrade to Paper (recommended):
-- Download: https://papermc.io/downloads
-
----
-
-### Solution 3: Corrupted JAR File
-
-**Symptoms:**
-- File size is 0 KB
-- Download incomplete
-
-**Fix:**
-1. Delete current JAR
-2. Re-download from official source
-3. Verify file size (should be 500KB+)
-4. Check MD5/SHA hash if provided
-
----
-
-### Solution 4: File Permissions
-
-**Linux/Unix error:**
-```
-Permission denied: SpawnChestPlugin.jar
-```
-
-**Fix:**
+**Linux permissions:**
 ```bash
-# Navigate to plugins folder
-cd /path/to/server/plugins
-
-# Set correct permissions
-chmod 644 SpawnChestPlugin*.jar
-
-# Set folder permissions
-chmod 755 SpawnChestPlugin/
+chmod 644 plugins/SpawnChestPlugin*.jar
+chmod 755 plugins/SpawnChestPlugin/
 ```
 
 ---
 
-## Issue: Chests Not Spawning
+## Chests Not Spawning
 
-### Diagnostic Steps
+Run these in order:
 
-#### Step 1: Check Timer
 ```
-/nextchest
-```
-
-**If shows time:**
--  Plugin working
--  Wait for timer
-- Or use `/chestnow` to test
-
-**If shows error:**
-- Go to Step 2
-
----
-
-#### Step 2: Check Enabled Worlds
-```
+/nextchest          # is the timer still counting?
+/chestnow           # force spawn — does it work?
+/testchestzone      # do the sample coordinates look valid?
 /chestconfig get settings.enabled-worlds
 ```
 
-**If shows `[]` (empty):**
-- Spawns in ALL worlds 
-
-**If shows specific worlds:**
+**World not in list** — add it:
 ```
-Value: [world, world_nether]
-```
-- Check you're in enabled world
-- Add your world:
-```
-/chestconfig set settings.enabled-worlds [world,your_world_name]
+/chestconfig set settings.enabled-worlds [world,your_world]
 ```
 
----
-
-#### Step 3: Test Manual Spawn
-```
-/chestnow
-```
-
-**If chest spawns:**
-- ✅ Plugin works
-- ❌ Timer issue
-- Fix: `/resettimer`
-
-**If chest doesn't spawn:**
-- Check console for errors
-- Go to Step 4
-
----
-
-#### Step 4: Check Console Errors
-
-**Common errors:**
-
-**Error 1: World Not Loaded**
-```
-[SpawnChestPlugin] ERROR: World 'world' not found!
-```
-
-**Fix:**
-- Check world name spelling
-- Make sure world is loaded
-- Edit enabled-worlds list
-
----
-
-**Error 2: No Valid Location Found**
-```
-[SpawnChestPlugin] WARNING: Could not find valid spawn location after 100 attempts
-```
-
-**Causes:**
-- Spawn zone too small
-- All locations unsafe (water/lava/void)
-- World border too tight
-
-**Fix:**
+**No valid location found** — spawn zone may be too small or all surfaces excluded:
 ```yaml
 settings:
   spawn-zone:
-    min-distance: 100        # Reduce minimum
-    max-distance: 5000       # Increase maximum
-    min-height: 60           # Adjust heights
-    max-height: 100
+    min-distance: 200
+    max-distance: 5000
+    exclude-surfaces:
+      water: true
+      lava:  true
 ```
 
-Test:
-```
-/testchestzone
-```
+**YAML error** — malformed config prevents loading. Validate at [[yamllint.com](http://www.yamllint.com/)](http://www.yamllint.com/), fix the reported line, then `/reloadchestconfig`.
 
----
-
-**Error 3: All Chunks Unloaded**
-```
-[SpawnChestPlugin] WARNING: Target chunk not loaded
-```
-
-**Fix:**
-- Increase spawn zone minimum distance
-- Make sure areas are loaded (spawn chunks)
-- Use chunk loaders in spawn zone
-
----
-
-#### Step 5: Check Config Syntax
-
-**YAML errors:**
-```
-[SpawnChestPlugin] ERROR: Could not load config.yml
-org.yaml.snakeyaml.scanner.ScannerException
-```
-
-**Common mistakes:**
+Common YAML mistakes:
 ```yaml
-# ❌ WRONG - missing space after colon
+# Wrong — tab indentation
+	spawn-interval-seconds: 600
+
+# Wrong — missing space after colon
 enabled:true
 
-# ✅ CORRECT
+# Correct
 enabled: true
-
-# ❌ WRONG - tab character
-  spawn-interval-seconds: 600
-
-# ✅ CORRECT - 2 spaces
-  spawn-interval-seconds: 600
-
-# ❌ WRONG - missing quotes
-language: en
-
-# ✅ CORRECT
-language: "en"
+spawn-interval-seconds: 600
 ```
-
-**Fix:**
-1. Use YAML validator: http://www.yamllint.com/
-2. Copy error section to validator
-3. Fix syntax
-4. Reload: `/reloadchestconfig`
 
 ---
 
-## Issue: Legendary Items Not Working
+## Batch Spawn (3 chests configured, fewer spawn)
 
-### Diagnostic Steps
+Check `chest-count-per-interval`:
+```
+/chestconfig get settings.chest-count-per-interval
+```
 
-#### Step 1: Check Global Toggle
+If the second or third chest shows "Spawn in progress" warning in console, the batch queue is competing with itself. This is fixed in 4.4 — update if using an older version.
+
+---
+
+## Legendary Items Not Working
+
 ```
 /chestconfig get legendary-items.enabled
-```
-
-**If false:**
-```
-/togglelegendary
-```
-
----
-
-#### Step 2: Check Specific Item
-```
-/chestconfig get legendary-items.dragon-slayer-sword.enabled
-```
-
-**If false:**
-```
-/togglelegendary dragon-slayer-sword
-```
-
----
-
-#### Step 3: Check Cooldown
-```
+/chestconfig get legendary-items.<item>.enabled
 /cooldowns
-```
-
-**If on cooldown:**
-- Wait for cooldown to finish
-- Or reduce cooldown in config:
-```yaml
-legendary-items:
-  dragon-slayer-sword:
-    cooldown-ms: 1000  # 1 second
-```
-
----
-
-#### Step 4: Check PvP Protection
-
-**If item doesn't work on players:**
-```
 /chestconfig get abilities.pvp-protection
 ```
 
-**If true:**
-- Items DON'T work on players (intended)
-- This prevents OP PvP
+If `pvp-protection: true`, abilities do not trigger against other players — this is intentional.
 
-**To enable PvP:**
+**Phoenix Feather not resurrecting** — must be in inventory when death occurs. Killed by `/kill` is not protected.
+
+**Master Pickaxe not smelting** — works on Iron, Gold, Copper, Ancient Debris only. Diamond/Emerald/Coal drop normally.
+
+**Void Shovel not digging 3×3** — must hold **Shift** while breaking a diggable block.
+
+**Guardian Bow not homing** — targets must be within `homing-range` blocks of the arrow, and `homing-arrows: true` must be set.
+
+---
+
+## Custom Loot Not Appearing
+
+1. Run `/putintothechest` — is the tier shown as **enabled** (green)?
+2. Are there items saved? Check the item count in the main menu.
+3. Is the fraction too low? 1/10 of 5 items = 0–1 items per chest.
+4. Is the correct tier spawning? Configure all three tiers or adjust chest chances.
+
+---
+
+## Pre-Open Timer Issues
+
+**Chest can be opened immediately** — check `pre-open-timer.enabled: true`.
+
+**Countdown messages not visible to nearby players** — check `notify-radius` in config (default 20 blocks).
+
+**Timer messages sent to entire server** — update to 4.4. Messages are now radius-limited.
+
+---
+
+## Protection Zone Not Working
+
+**Blocks can still be broken near chest:**
+- Check `chest-protection-zone.enabled: true`
+- If `use-worldguard: true` but WorldGuard isn't installed, the plugin falls back to built-in blocking — check console for errors
+
+**Zone not removed after chest opens:**
+- This is a bug — report with server version and console output
+
+---
+
+## Notifications Not Showing
+
+Players with default permissions on restricted servers (all permissions denied) won't see announcements. Grant:
 ```
-/chestconfig set abilities.pvp-protection false
+/lp group default permission set spawnchest.notify.spawn true
+/lp group default permission set spawnchest.notify.coordinates true
+/lp group default permission set spawnchest.notify.countdown true
+/lp group default permission set spawnchest.notify.disappear true
+/lp group default permission set spawnchest.notify.bossbar true
 ```
 
 ---
 
-#### Step 5: Verify Item is Legendary
+## BossBar Not Showing
 
-**Check item has:**
--  Custom name with color codes
--  Lore (description)
--  High-level enchantments
--  Glowing effect (Unbreaking enchant)
+1. `features.bossbar.enabled: true` in config
+2. Player has `spawnchest.notify.bossbar` permission
+3. Run `/reloadchestconfig` after enabling
 
-**If missing:**
-- Item is fake/copied
-- Get real item: `/getlegendaryitems`
+**BossBar visible when it should be hidden** — fixed in 4.4. Both `show-countdown` and `show-active-chest` must be false to hide it.
 
 ---
 
-### Specific Item Issues
+## Statistics Not Tracking
 
-#### Phoenix Feather Not Resurrecting
-
-**Checklist:**
-1.  Feather in inventory when died?
-2.  Resurrection enabled in config?
-```
-/chestconfig get legendary-items.phoenix-feather.resurrection
-```
-3.  Not killed by `/kill` command? (doesn't protect)
-4.  Not in creative mode?
-
-**Test:**
-```
-1. Get feather: /getlegendaryitems
-2. Put in inventory
-3. Take damage in survival
-4. Should resurrect at low health
-```
-
----
-
-#### Guardian Bow Not Homing
-
-**Checklist:**
-1.  Homing enabled?
-```
-/chestconfig get legendary-items.guardian-bow.homing-arrows
-```
-2.  Targets within 5 blocks of arrow?
-3.  Not targeting players (if PvP protection on)?
-4.  Targets are mobs (not armor stands)?
-
-**Test:**
-```
-1. Spawn mob group
-2. Shoot near them (not directly at)
-3. Arrows should curve toward mobs
-```
-
----
-
-#### Master Pickaxe Not Auto-Smelting
-
-**Check ore type:**
-
-** Auto-smelts:**
-- Iron Ore → Iron Ingot
-- Gold Ore → Gold Ingot
-- Copper Ore → Copper Ingot
-- Ancient Debris → Netherite Scrap
-
-** Does NOT auto-smelt:**
-- Diamond Ore (already drops item)
-- Emerald Ore (already drops item)
-- Coal Ore (already drops item)
-- Lapis Ore (already drops item)
-
-**If not working on correct ore:**
-```
-/chestconfig get legendary-items.master-pickaxe.auto-smelt
-```
-
-Should be `true`.
-
----
-
-#### Void Shovel Not Digging 3x3
-
-**Checklist:**
-1.  Holding SHIFT while breaking block?
-2.  Breaking diggable block (dirt/sand/gravel)?
-3.  Area digging enabled?
-```
-/chestconfig get legendary-items.void-shovel.area-dig-enabled
-```
-4.  Not on cooldown?
-
-**Test:**
-```
-1. Get shovel: /getlegendaryitems
-2. Place 5x5 dirt area
-3. Hold SHIFT
-4. Break center dirt
-5. Should break 3x3 area
-```
-
----
-
-## Issue: Custom Loot Not Working
-
-### Diagnostic Steps
-
-#### Step 1: Check if Enabled
-
-Open main menu:
-```
-/putintothechest
-```
-
-Click tier icon, check in lore:
-- ✅ "Custom loot: ENABLED" = working
-- ❌ "Custom loot: DISABLED" = not active
-
-**If disabled but you have items:**
-- You didn't click Save button
-- Re-add items and click Save
-
----
-
-#### Step 2: Check Item Count
-
-**Main menu shows:**
-```
-Items: 0
-```
-
-**Problem:** No items in loot table
-
-**Fix:**
-1. Open edit menu for tier
-2. Add items from inventory
-3. Click Save button (slot 6)
-
----
-
-#### Step 3: Check Fraction
-
-**If only 0-1 items spawning:**
-
-**Problem:** Fraction too low
-
-**Example:**
-- 5 items total
-- 1/10 fraction
-- Result: 0-1 items (5 ÷ 10 = 0.5)
-
-**Fix:**
-1. Open edit menu
-2. Click fraction increase (→) button
-3. Change to 1/3 or higher
-4. Click Save
-
----
-
-#### Step 4: Verify Correct Tier Spawning
-
-**Your loot:**
-- Common: 10 items configured
-- Rare: Empty
-- Legendary: Empty
-
-**If Rare chest spawns:**
-- Will be empty (default loot)
-- Not a bug!
-
-**Fix:**
-- Configure all tiers
-- Or adjust chest chances:
-```yaml
-chest-chances:
-  common: 1.0
-  rare: 0.0
-  legendary: 0.0
-```
-
----
-
-## Issue: Statistics Not Tracking
-
-### Diagnostic Steps
-
-#### Step 1: Check if Enabled
 ```
 /chestconfig get statistics.enabled
 ```
 
-**If false:**
-```
-/togglefeature statistics
-```
-
----
-
-#### Step 2: Check File Permissions
-
-**Linux error:**
-```
-[SpawnChestPlugin] ERROR: Could not save statistics.yml
-java.io.IOException: Permission denied
-```
-
-**Fix:**
+Check write permissions for `statistics.yml`:
 ```bash
-cd /path/to/server/plugins/SpawnChestPlugin
-chmod 644 statistics.yml
-chmod 755 .
+chmod 644 plugins/SpawnChestPlugin/statistics.yml
 ```
+
+Check disk space: `df -h`
 
 ---
 
-#### Step 3: Check Disk Space
-```bash
-df -h
-```
+## Performance
 
-**If disk full:**
-- Free up space
-- Move old backups
-- Increase server storage
-
----
-
-## Issue: Performance Problems
-
-### Symptoms
-- Server TPS dropping
-- Lag spikes when chest spawns
-- Player disconnects
-
-### Diagnostic Steps
-
-#### Step 1: Check TPS
-```
-/tps
-```
-
-**Good:** 19-20 TPS  
-**Acceptable:** 17-18 TPS  
-**Bad:** < 17 TPS
-
-**If TPS bad only when chest spawns:**
-- Plugin issue
-- Continue troubleshooting
-
-**If TPS always bad:**
-- Server hardware issue
-- Not plugin's fault
-
----
-
-#### Step 2: Reduce Particle Effects
+**TPS drops on chest spawn:**
 ```yaml
 features:
   effects:
-    particles: false
+    particles:         false
     chest-beacon-beam: false
+  guardians:
+    common-count:    1
+    rare-count:      2
+    legendary-count: 3
 ```
 
-Reload:
+Increase spawn interval: `/setchesttimer 1800`
+
+**Particle error in console:**
 ```
+IllegalArgumentException: missing required data class java.lang.Float
+```
+
+This is fixed in 4.4 — update to resolve.
+
+---
+
+## Language / Encoding Issues
+
+**Weird characters (æ, â, ë)** — language file not saved as UTF-8. Open in VS Code or Notepad++ and convert encoding before saving.
+
+**Message shows key instead of text** (e.g. `gui.save-button`) — key is missing from your language file. Add it manually or delete the file and let the plugin regenerate it.
+
+**Wrong language showing:**
+```
+/chestconfig set language ru
 /reloadchestconfig
 ```
 
-**Impact:** Reduces client/server load
-
 ---
 
-#### Step 3: Reduce Guardian Count
-```yaml
-features:
-  guardians:
-    common-count: 1      # Instead of 2
-    rare-count: 2        # Instead of 3
-    legendary-count: 3   # Instead of 5
-```
+## Commands Not Working
 
-**Impact:** Less mob AI calculations
-
----
-
-#### Step 4: Increase Spawn Interval
-```
-/setchesttimer 1800  # 30 minutes instead of 10
-```
-
-**Impact:** Less frequent spawns = less lag spikes
-
----
-
-#### Step 5: Check Plugin Conflicts
-
-**Common conflicts:**
-- Multiple chest spawn plugins
-- Heavy world gen plugins during chest search
-- Laggy protection plugins checking chest placement
-
-**Test:**
-1. Stop server
-2. Remove other plugins temporarily
-3. Start server
-4. Test chest spawn
-5. If fast → other plugin conflict
-
----
-
-#### Step 6: Profile Server
-
-Use Spark profiler:
-1. Install Spark plugin
-2. Run profiler during chest spawn
-3. Check CPU usage by plugin
-4. Share results for detailed help
-
----
-
-## Issue: Achievements Not Unlocking
-
-### Diagnostic Steps
-
-#### Step 1: Check Requirements
-```
-/mystats
-```
-
-**Example:**
-```
-Chests Opened: 7
-```
-
-**For "Treasure Hunter" (10 chests):**
-- Not unlocked yet (need 3 more)  NORMAL
-
----
-
-#### Step 2: Check Achievement Enabled
-```
-/chestconfig get statistics.achievements.enabled
-```
-
-**If false:**
-```
-/chestconfig set statistics.achievements.enabled true
-```
-
----
-
-#### Step 3: Force Recheck (Admin)
-
-**Manual check:**
-1. Open `statistics.yml`
-2. Find player UUID
-3. Check `chests-opened.total` value
-4. Check `achievements.treasure-hunter.unlocked` value
-
-**If requirements met but not unlocked:**
-- Data corruption
-- Open GitHub issue with file
-
----
-
-## Issue: Commands Not Working
-
-### Diagnostic Steps
-
-#### Step 1: Check Permission
-
-**For player commands:**
-```
-/lp user YourName permission check spawnchest.admin
-```
-
-**If doesn't have permission:**
-```
-/lp user YourName permission set spawnchest.admin true
-```
-
----
-
-#### Step 2: Check Command Conflicts
-
-**Error:**
-```
-Unknown command. Type "/help" for help.
-```
-
-**Other plugin might have same command**
-
-**Test with namespace:**
+**"Unknown command"** — another plugin may have the same command. Try the namespaced version:
 ```
 /spawnchestplugin:chestnow
 ```
 
-**If this works:**
-- Another plugin conflicts
-- Use full command format
-- Or remove conflicting plugin
-
----
-
-#### Step 3: Check Console
-
-**When running command, check console for:**
+**Permission denied** — check with LuckPerms:
 ```
-[SpawnChestPlugin] Error executing command: ...
+/lp user <player> permission check spawnchest.admin
+/lp user <player> permission set spawnchest.admin true
 ```
-
-Copy full error and report as bug.
-
----
-
-## Issue: Language/Translation Problems
-
-### Symptoms
-- Wrong language showing
-- Missing translations
-- Broken characters (���)
-
-### Solution 1: Set Correct Language
-```
-/chestconfig get language
-```
-
-**Change language:**
-```
-/chestconfig set language "ru"  # Russian
-/chestconfig set language "en"  # English
-```
-
-Reload:
-```
-/reloadchestconfig
-```
-
----
-
-### Solution 2: Fix File Encoding
-
-**For non-English languages (Russian, Ukrainian, Chinese, etc.):**
-
-**Problem:** File must be UTF-8 encoded
-
-**Fix (Windows):**
-1. Open language file in Notepad++
-2. Encoding → Convert to UTF-8
-3. Save file
-4. Reload config
-
-**Fix (Linux):**
-```bash
-iconv -f ISO-8859-1 -t UTF-8 ru.yml > ru_fixed.yml
-mv ru_fixed.yml ru.yml
-```
-
----
-
-### Solution 3: Restore Corrupted Language File
-
-**If messages broken:**
-
-1. Stop server
-2. Delete corrupted file:
-```bash
-rm lang/ru.yml
-```
-3. Start server (regenerates default)
-4. Re-apply custom changes
-
----
-
-## Issue: Custom Loot GUI Bugs
-
-### Issue: Can't Place Items in Chest
-
-**Causes:**
-
-1. **Clicking control buttons** instead of chest area
-   - Bottom row = buttons (protected)
-   - Upper rows = item area 
-
-2. **Chest full**
-   - Single chest: 18 slots max
-   - Double chest: 45 slots max
-   - Remove items or toggle chest type
-
-3. **Item is air/empty**
-   - Can't place nothing!
-
----
-
-### Issue: Control Buttons Not Responding
-
-**Checklist:**
-
-1.  Using LEFT click?
-   - Right click doesn't work
-   - Shift-click doesn't work
-   - Only LEFT click
-
-2.  Clicking correct slot?
-   - Slot 1: Chest type
-   - Slot 3: Decrease fraction
-   - Slot 5: Increase fraction
-   - Slot 6: Save
-   - Slot 7: Back
-   - Slot 8: Reset
-
-3.  GUI still open?
-   - Don't close and reopen mid-action
-
----
-
-### Issue: Items Disappear When Toggling Chest Type
-
-**Expected behavior:**
-
-**Single → Double:**
-- All items transfer 
-
-**Double → Single:**
-- First 18 items stay
-- Excess items DROP AT YOUR FEET 
-- Check ground!
-
-**Not a bug!** This is intended.
-
----
-
-### Issue: Reset Doesn't Work
-
-**Two-step confirmation required:**
-
-1. Click Reset button (slot 8)
-2. First menu opens → click Continue (slot 11)
-3. Second menu opens → click CONFIRM (slot 11)
-
-**If cancelled early:**
-- Nothing happens 
-- This is safety feature
-
----
-
-## Issue: Guardians Too Strong/Weak
-
-### Too Strong
-
-**Reduce count:**
-```yaml
-guardians:
-  legendary-count: 2  # Instead of 5
-```
-
-**Reduce mob difficulty:**
-- Change server difficulty
-- Use mob modifier plugin
-
----
-
-### Too Weak
-
-**Increase count:**
-```yaml
-guardians:
-  legendary-count: 10
-```
-
-**Add custom equipment (future feature)**
-
----
-
-## Getting More Help
-
-### Before Asking for Help
-
-**Gather this information:**
-
-1. **Plugin version:**
-```
-/version SpawnChestPlugin
-```
-
-2. **Server info:**
-```
-/version
-```
-
-3. **Console errors:**
-   - Copy full error (not screenshot)
-   - Include stack trace
-
-4. **Config excerpt:**
-   - Relevant section only
-   - Use pastebin for full config
-
-5. **Steps to reproduce:**
-   - What you did
-   - What you expected
-   - What actually happened
-
----
-
-### Where to Get Help
-
-**Priority order:**
-
-1. ** Read documentation** (you're here!)
-   - Check FAQ
-   - Check Troubleshooting (this page)
-
-2. ** Search existing issues**
-   - GitHub Issues search
-   - Someone may have same problem
-
-3. ** Ask community**
-   - Discord server 
-   - **Discord:** [Join our Discord](https://discord.gg/cgwAMXDcyh)
-   - SpigotMC thread
-
-4. ** Report bug**
-   - GitHub Issues (new issue)
-   - **Issues:** [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)
-   - Include all info from above
-
----
-
-### Example Bug Report (Good)
-```
-**Plugin Version:** 4.2
-**Server:** Paper 1.20.4
-**Java:** 17.0.8
-
-**Issue:** Chest doesn't spawn
-
-**Steps to reproduce:**
-1. Set spawn-interval to 60
-2. Run /chestnow
-3. No chest spawns
-
-**Expected:** Chest should spawn immediately
-
-**Console Error:**
-[SpawnChestPlugin] ERROR: World 'world' not found!
-at com.myplugin.ChestSpawner.spawn(ChestSpawner.java:45)
-
-**Config:**
-settings:
-  enabled-worlds:
-    - "world"
-```
-
-**This is GOOD** - clear, detailed, error included
-
----
-
-### Example Bug Report (Bad)
-```
-doesnt work help
-```
-
-**This is BAD** - no information, can't help
 
 ---
 
 ## Console Error Reference
 
-### Common Errors & Fixes
-
-#### NullPointerException
-```
-java.lang.NullPointerException
-    at com.myplugin.CustomLootManager.getCustomLoot(CustomLootManager.java:123)
-```
-
-**Cause:** Trying to access data that doesn't exist
-
-**Common scenarios:**
-- Player UUID not in statistics
-- Tier name invalid
-- Config value missing
-
-**Fix:**
-- Usually auto-fixed on next action
-- If persists, report as bug
+| Error | Cause | Fix |
+|---|---|---|
+| `UnsupportedClassVersionError` | Java too old | Upgrade to Java 17+ |
+| `NoClassDefFoundError` | Corrupted JAR | Re-download |
+| `InvalidConfigurationException` | YAML syntax error | Validate config at yamllint.com |
+| `IllegalArgumentException: missing required data class Float` | Particle API change in 1.21.10+ | Update to 4.4 |
+| `OutOfMemoryError` | Server out of RAM | Increase `-Xmx` in startup script |
 
 ---
 
-#### ClassCastException
+## Getting Help
+
+Before asking, gather:
+1. Plugin version — check `plugins/SpawnChestPlugin/` folder name or startup log
+2. Server version — `/version`
+3. Full console error including stack trace (not a screenshot)
+4. Relevant config section
+
+**Support channels:**
+- [[Discord](https://discord.gg/AAZkJBPeva)](https://discord.gg/AAZkJBPeva) — quick help
+- [[GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)](https://github.com/Fragmer2/ChestSpawn/issues) — bug reports
+
+**Good bug report:**
 ```
-java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Integer
+Plugin: SpawnChestPlugin 4.4
+Server: Paper 1.21.11
+Java: 21
+
+Issue: /chestnow spawns only 1 chest when chest-count-per-interval is set to 3
+
+Steps:
+1. /chestconfig set settings.chest-count-per-interval 3
+2. /chestnow
+3. Only 1 chest spawns
+
+Console output:
+[SpawnChest] Batch spawn: 3 chest(s), 5s apart.
+[SpawnChest] Spawn in progress (4s ago)   ← appears for chest 2 and 3
 ```
-
-**Cause:** Config value has wrong type
-
-**Example:**
-```yaml
-# ❌ WRONG - should be number
-spawn-interval-seconds: "600"
-
-# ✅ CORRECT
-spawn-interval-seconds: 600
-```
-
-**Fix:**
-1. Find problematic config line
-2. Remove quotes from numbers
-3. Add quotes to strings
-4. Reload config
-
----
-
-#### ConcurrentModificationException
-```
-java.util.ConcurrentModificationException
-```
-
-**Cause:** Multiple threads modifying data simultaneously
-
-**Fix:**
-- Usually auto-resolves
-- If constant, report as bug
-- May indicate memory corruption
-
----
-
-#### OutOfMemoryError
-```
-java.lang.OutOfMemoryError: Java heap space
-```
-
-**Cause:** Server out of RAM
-
-**Not plugin issue** - server configuration problem
-
-**Fix:**
-1. Increase server RAM in startup script:
-```bash
-java -Xms2G -Xmx4G -jar paper.jar
-```
-2. Reduce loaded chunks
-3. Remove other plugins
-
----
-
-## Still Having Issues?
-
-**Create detailed bug report:**
-- **Issues:** [GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)
-
-**Include:**
-1.  Plugin version
-2.  Server version
-3.  Full console error
-4.  Config excerpt
-5.  Steps to reproduce
-
-**Don't include:**
--  "It doesn't work" (too vague)
--  Screenshots of code (use text)
--  Entire config.yml (use pastebin)
