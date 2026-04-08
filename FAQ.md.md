@@ -1,768 +1,331 @@
-#  Frequently Asked Questions
+# Frequently Asked Questions
 
-## General Questions
+## General
 
 ### Q: What Minecraft versions are supported?
-**A:** Minecraft 1.18 - 1.20.6 (Java Edition)
+Minecraft 1.18 – 1.21.x and 26.1 / 26.1.1 (Java Edition only).
 
-**Server types:**
-- ✅ Spigot
-- ✅ Paper (recommended)
-- ✅ Purpur
-- ❌ Forge (not supported)
-- ❌ Fabric (not supported)
-- ❌ Bedrock (not supported)
-
----
-
-### Q: Does this work on Bedrock Edition?
-**A:** No, this is a Java Edition plugin. Bedrock uses different plugin systems.
-
-**Alternatives for Bedrock:**
-- Use Geyser + Floodgate (allows Bedrock players on Java servers)
-- Look for Bedrock addons
+**Server software:**
+- Spigot, Paper, Purpur, Pufferfish — fully supported
+- Folia — fully supported
+- Forge, Fabric, Bedrock — not supported
 
 ---
 
 ### Q: Is this plugin free?
-**A:** Yes! Completely free and open source.
-
----
-
-### Q: Can I use this on my server?
-**A:** Yes! Free for personal and commercial servers.
+Yes. Free and open source under MIT.
 
 ---
 
 ### Q: Where can I get support?
-**A:** 
-- GitHub Issues
-- Discord server
-- SpigotMC forum thread
+- [[GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)](https://github.com/Fragmer2/ChestSpawn/issues) — bug reports
+- [[Discord](https://discord.gg/AAZkJBPeva)](https://discord.gg/AAZkJBPeva) — quick help and community
 
 ---
 
-## Installation & Setup
+## Installation
 
-### Q: Plugin doesn't load/work?
-**Check these:**
-1.  Correct Minecraft version?
-2.  Using Spigot/Paper (not Vanilla)?
-3.  JAR file in `/plugins` folder?
-4.  Server restarted after installing?
-5.  Check console for errors
+### Q: Plugin doesn't load?
+1. Correct Minecraft version? (1.18+)
+2. Using Spigot or Paper, not Vanilla?
+3. JAR in the `plugins/` folder?
+4. Server restarted after installing?
+5. Check console for errors.
 
-**Common errors:**
 ```
-UnsupportedClassVersionError
-→ Update Java to version 17+
-
-NoClassDefFoundError
-→ Corrupted JAR file, re-download
+UnsupportedClassVersionError  →  Update Java to 17+
+NoClassDefFoundError          →  Re-download the JAR
 ```
 
----
-
-### Q: How do I update the plugin?
-**A:**
+### Q: How do I update?
 1. Stop server
-2. Backup `/plugins/SpawnChestPlugin/` folder
-3. Replace old JAR with new JAR
+2. Back up `plugins/SpawnChestPlugin/`
+3. Replace the old JAR with the new one
 4. Start server
-5. Check console for migration messages
 
-**Your config files are preserved!**
-
----
-
-### Q: Can I use this with other chest plugins?
-**A:** Usually yes, but conflicts possible.
-
-**Compatible:**
-- Shop plugins (ChestShop, etc.)
-- Protection plugins (WorldGuard, GriefPrevention)
-- Economy plugins
-
-**May conflict:**
-- Other random chest spawn plugins
-- Custom loot table plugins
+Config files are always preserved.
 
 ---
 
 ## Chest Spawning
 
 ### Q: Chests don't spawn?
-**Troubleshooting:**
-
-1. **Check enabled worlds:**
 ```
-/chestconfig get settings.enabled-worlds
-```
-If empty → spawns in ALL worlds  
-If has worlds → check if you're in enabled world
-
-2. **Check timer:**
-```
-/nextchest
-```
-May need to wait!
-
-3. **Test spawn:**
-```
-/chestnow
-```
-If this works → timer issue  
-If this doesn't work → check console
-
-4. **Check spawn zone:**
-```
-/testchestzone
-```
-Might be spawning outside loaded chunks
-
----
-
-### Q: Chests spawn too often/rarely?
-**A:** Change spawn interval:
-```
-/setchesttimer 600  # 10 minutes
-/setchesttimer 1800 # 30 minutes
-/setchesttimer 3600 # 1 hour
+/chestconfig get settings.enabled-worlds   # check world list
+/nextchest                                  # check remaining time
+/chestnow                                   # force spawn for testing
+/testchestzone                              # preview coordinates
 ```
 
-Or edit config:
+### Q: How do I spawn multiple chests per interval?
 ```yaml
 settings:
-  spawn-interval-seconds: 600
+  chest-count-per-interval: 3   # spawn 3 chests at once
+  chest-spawn-delay-seconds: 5  # 5 s between each
 ```
-
----
-
-### Q: Can I spawn chest on command?
-**A:** Yes!
-```
-/chestnow
-```
-**Permission:** `spawnchest.admin`
-
----
 
 ### Q: Chests spawn in wrong locations?
-**A:** Configure spawn zone:
 ```yaml
 settings:
   spawn-zone:
-    min-distance: 400     # Min from spawn
-    max-distance: 2000    # Max from spawn
-    min-height: 50        # Min Y level
-    max-height: 200       # Max Y level
+    min-distance: 400
+    max-distance: 2000
+    min-height: 50
+    max-height: 200
 ```
 
-Test settings:
-```
-/testchestzone
-```
+Run `/testchestzone` to preview sample coordinates.
 
----
+### Q: Chests spawn on water, lava, or ice?
+Configure surface exclusions:
 
-### Q: Chests spawn in water/lava/air?
-**A:** Plugin tries to find safe ground. If spawning in bad spots:
-
-1. Adjust height range (avoid caves)
-2. Enable burial mode:
-```yaml
-spawn-zone:
-  bury-in-ground: true
-```
-
----
-
-### Q: How many chests can spawn at once?
-**A:** One chest spawns per interval. Multiple chests only if:
-- Players use Summoner Apples
-- Admin uses `/chestnow`
-
----
-
-### Q: Do chests despawn?
-**A:** Yes, unopened chests despawn after configured time:
 ```yaml
 settings:
-  chest-disappear-minutes: 30  # 30 minutes
+  spawn-zone:
+    exclude-surfaces:
+      water: true
+      lava:  true
+      ice:   true
 ```
 
-Set to `0` to disable despawning.
+### Q: Do chests despawn?
+**Unopened chest** — disappears after `chest-disappear-minutes` from spawn time.  
+**Opened chest** — gets a fresh `chest-disappear-minutes` from the moment it was opened.
 
-**Opened chests** become normal chests (stay forever until broken).
+Set `chest-disappear-minutes: 0` to keep chests forever.
+
+### Q: What is the pre-open timer?
+When `pre-open-timer.enabled: true`, chests start locked. The first player to right-click starts a countdown (default 30 seconds). Anyone can open the chest after the countdown ends. This gives distant players time to run.
 
 ---
 
 ## Legendary Items
 
 ### Q: Legendary items don't work?
-**Check:**
-
-1. **Enabled globally:**
 ```
 /chestconfig get legendary-items.enabled
-```
-
-2. **Specific item enabled:**
-```
 /chestconfig get legendary-items.dragon-slayer-sword.enabled
-```
-
-3. **On cooldown:**
-```
 /cooldowns
-```
-
-4. **PvP protection:**
-```
 /chestconfig get abilities.pvp-protection
 ```
-If `true`, items don't work on players
 
----
+If `pvp-protection: true`, items do not work on other players.
 
 ### Q: How do I get legendary items?
-**Methods:**
+- Find them in Legendary chests (15% spawn chance)
+- Admin command: `/getlegendaryitems`
+- Add to custom loot via `/putintothechest`
 
-1. **Find in Legendary chests** (15% spawn chance)
-2. **Admin command:** `/getlegendaryitems`
-3. **Custom loot:** Add to loot table in `/putintothechest`
-
----
-
-### Q: Can I disable specific legendary items?
-**A:** Yes!
+### Q: Can I disable specific items?
 ```
 /togglelegendary dragon-slayer-sword
 ```
 
-Or config:
+Or in config:
 ```yaml
 legendary-items:
   dragon-slayer-sword:
     enabled: false
 ```
 
----
-
-### Q: Legendary items too powerful/weak?
-**A:** Adjust in config:
-```yaml
-legendary-items:
-  dragon-slayer-sword:
-    bonus-damage: 10.0  # Increase damage
-    cooldown-ms: 1000   # Reduce cooldown
-```
-
-Reload:
-```
-/reloadchestconfig
-```
-
----
-
 ### Q: Do legendary items work in PvP?
-**A:** Depends on config:
+Controlled by:
 ```yaml
 abilities:
-  pvp-protection: true  # Items DON'T work on players
-  pvp-protection: false # Items DO work on players
+  pvp-protection: true   # items do NOT work on players
+  pvp-protection: false  # items work in PvP
 ```
-
-**When enabled (true):**
-- No bonus damage to players
-- No fire/lightning effects
-- AOE damage skips players
-
----
 
 ### Q: Phoenix Feather doesn't resurrect me?
-**Possible reasons:**
-
-1. **Not in your inventory** - must be in inventory when you die
-2. **Already used** - one-time use, consumed on death
-3. **Feature disabled:**
-```
-/chestconfig get legendary-items.phoenix-feather.resurrection
-```
-4. **Killed by /kill command** - doesn't protect against admin commands
-
----
-
-### Q: Guardian Bow arrows don't home?
-**Check:**
-
-1. **Homing enabled:**
-```
-/chestconfig get legendary-items.guardian-bow.homing-arrows
-```
-
-2. **Targets in range** (5 blocks default)
-3. **Not targeting players** (if PvP protection on)
-
----
+- Must be in inventory when you die
+- One-time use — consumed on death
+- Does not protect against `/kill`
+- Check: `/chestconfig get legendary-items.phoenix-feather.resurrection`
 
 ### Q: Master Pickaxe doesn't auto-smelt?
-**Check:**
+Works on: Iron Ore, Gold Ore, Copper Ore, Ancient Debris.  
+Does not smelt: Diamond, Emerald, Coal, Redstone, Lapis.
 
-1. **Auto-smelt enabled:**
+Check: `/chestconfig get legendary-items.master-pickaxe.auto-smelt`
+
+---
+
+## Summoner Apples
+
+### Q: How many apple types are there?
+Four: **random**, **common**, **rare**, **legendary**. Each forces a specific chest tier or picks one randomly.
+
 ```
-/chestconfig get legendary-items.master-pickaxe.auto-smelt
+/giveapple random    Steve 1
+/giveapple common    Steve 1
+/giveapple rare      Steve 1
+/giveapple legendary Steve 1
 ```
 
-2. **Mining correct ores:**
-   - ✅ Iron Ore → Iron Ingot
-   - ✅ Gold Ore → Gold Ingot
-   - ❌ Diamond Ore (stays diamond)
-   - ❌ Coal Ore (stays coal)
+### Q: Does the apple reset the spawn timer?
+No. Apples spawn an extra chest without affecting the main timer.
+
+### Q: What is World Apple Drop?
+When `world-apple-drop.enabled: true`, a Summoner Apple spawns as a physical item in the world each time a chest appears. Players see coordinates in chat and race to pick it up. The item never despawns until collected.
 
 ---
 
 ## Custom Loot
 
 ### Q: How do I create custom loot?
-**A:**
-1. Get items you want in inventory
+1. Get items in your inventory
 2. Run `/putintothechest`
-3. Click tier (Common/Rare/Legendary)
-4. Place items in chest area
-5. Adjust fraction (how many items spawn)
+3. Click a tier
+4. Drag items into the chest area
+5. Set fraction (how many items spawn per chest)
 6. Click Save
 
-**Guide:** [Custom Loot System](Custom-Loot)
+### Q: Custom loot doesn't appear in chests?
+1. Did you click Save?
+2. Is custom loot shown as enabled (green) in the main menu?
+3. Is the fraction too low? 1/10 of 5 items = 0–1 items.
+
+### Q: Can I configure each tier separately?
+Yes. Common, Rare, and Legendary each have their own independent loot table.
+
+### Q: Does reset delete my settings?
+No. Reset only deletes items (dropped at your location). Chest type and fraction are preserved.
+
+### Q: Can I copy loot tables between servers?
+Yes. Copy `plugins/SpawnChestPlugin/custom_loot.yml` to the other server.
 
 ---
 
-### Q: Custom loot doesn't work?
-**Check:**
+## Protection Plugins
 
-1. **Saved properly** - green "Custom loot: ENABLED" in main menu
-2. **Items in loot table** - check items count
-3. **Fraction not too low** - 1/10 of 5 items = 0-1 items
-4. **Correct tier spawning** - maybe other tier spawned
+### Q: Do chests spawn inside player claims?
+With 4.4+ they don't. The plugin detects **WorldGuard**, **GriefPrevention**, **GriefDefender**, and **Lands** automatically and skips protected locations.
 
----
-
-### Q: Can I have different loot for each tier?
-**A:** YES! Each tier (Common, Rare, Legendary) has separate loot tables.
-
----
-
-### Q: Reset deletes settings too?
-**A:** NO! Reset only deletes items.
-
-**Preserved:**
-- Chest type (single/double)
-- Item fraction
-- All other settings
-
----
-
-### Q: Can I export/import loot tables?
-**A:** Yes! Copy `custom_loot.yml` file between servers.
-
-**Location:**
-```
-/plugins/SpawnChestPlugin/custom_loot.yml
+```yaml
+protection:
+  enabled: true
+  check-worldguard:       true
+  check-grief-prevention: true
+  check-grief-defender:   true
+  check-lands:            true
 ```
 
----
+### Q: What is the Chest Protection Zone?
+A temporary zone around each active chest that blocks breaking and placing blocks. Removed automatically when the chest disappears or is opened. Uses WorldGuard regions when available, falls back to built-in event blocking otherwise.
 
-## Commands & Permissions
-
-### Q: Commands don't work?
-**Check:**
-
-1. **Correct spelling**
-2. **Have permission:**
-```
-/lp user YourName permission check spawnchest.admin
-```
-3. **Console errors** when running command
-
----
-
-### Q: How do I give players permission to spawn chests?
-**A:**
-
-**LuckPerms:**
-```
-/lp user PlayerName permission set spawnchest.admin true
-```
-
-**PermissionsEx:**
-```
-/pex user PlayerName add spawnchest.admin
-```
-
-**GroupManager:**
-```
-/manuadd PlayerName spawnchest.admin
+```yaml
+chest-protection-zone:
+  enabled: true
+  radius: 5
 ```
 
 ---
 
-### Q: Players can't see chest timer?
-**A:** `/nextchest` requires NO permission - works for everyone.
+## BossBar
 
-If not working:
-1. Check command aliases
-2. Check for command conflicts
-3. Try `/spawnchestplugin:nextchest`
-
----
-
-## Guardians
-
-### Q: Guardians don't spawn?
-**Check:**
-```
-/chestconfig get features.guardians.enabled
-```
-
-If false:
-```
-/togglefeature guardians
-```
-
----
-
-### Q: Too many/few guardians?
-**A:** Configure per tier:
+### Q: How do I enable the BossBar?
 ```yaml
 features:
-  guardians:
-    common-count: 2
-    rare-count: 3
-    legendary-count: 5
+  bossbar:
+    enabled: true
 ```
 
----
+Then grant players the `spawnchest.notify.bossbar` permission.
 
-### Q: What mobs spawn as guardians?
-**A:** Depends on chest tier:
-
-**Common:**
-- Zombie
-- Skeleton
-- Spider
-
-**Rare:**
-- Zombie Pigman
-- Blaze
-- Witch
-
-**Legendary:**
-- Wither Skeleton
-- Evoker
-- Ravager
-- Vindicator
+### Q: BossBar shows even when both modes are disabled?
+Update to 4.4 — this was a known bug. The bar now hides explicitly when both `show-countdown` and `show-active-chest` are false.
 
 ---
 
-### Q: Guardians too weak/strong?
-**A:** Configure mob equipment/enchantments in config (future feature).
+## Broadcasts & Permissions
 
-Current workaround: Use mob modifier plugins.
+### Q: Players don't see chest announcements?
+The plugin uses `spawnchest.notify.*` permissions. On servers where all permissions are denied by default, grant these to the default group:
+
+```
+/lp group default permission set spawnchest.notify.spawn true
+/lp group default permission set spawnchest.notify.coordinates true
+/lp group default permission set spawnchest.notify.countdown true
+/lp group default permission set spawnchest.notify.disappear true
+/lp group default permission set spawnchest.notify.bossbar true
+```
+
+### Q: Can I hide coordinates from some players?
+Players without `spawnchest.notify.coordinates` still see the spawn announcement — coordinates are just omitted: "A Legendary Chest has appeared somewhere in the world."
 
 ---
 
-## Statistics & Achievements
+## Statistics
 
 ### Q: Stats don't track?
-**Check:**
 ```
 /chestconfig get statistics.enabled
-```
-
-If disabled:
-```
 /togglefeature statistics
 ```
 
----
-
-### Q: How do I see my stats?
-**A:**
+### Q: How do I view stats?
 ```
-/mystats
+/mystats      # your own stats
+/leaderboard  # top 10 players
 ```
-
-No permission required!
-
----
 
 ### Q: Achievement didn't unlock?
-**Possible reasons:**
-
-1. **Requirements not met** - check progress in `/mystats`
-2. **Statistics disabled**
-3. **Achievement disabled in config**
-
-**Force check (admin):**
-```
-/checkachievements PlayerName
-```
-
----
-
-### Q: Can I reset my stats?
-**A:** Currently no command. Manual method:
-
-1. Stop server
-2. Edit `/plugins/SpawnChestPlugin/statistics.yml`
-3. Remove your UUID entry
-4. Start server
+Check progress in `/mystats`. Make sure `statistics.achievements.enabled: true`.
 
 ---
 
 ## Performance
 
 ### Q: Plugin causes lag?
-**Troubleshooting:**
-
-1. **Check TPS:**
-```
-/tps
-```
-If < 18 → server lag
-
-2. **Reduce particle effects:**
 ```yaml
 features:
   effects:
-    particles: false
-```
-
-3. **Reduce guardian count:**
-```yaml
-guardians:
-  legendary-count: 3  # Instead of 5
-```
-
-4. **Increase spawn interval:**
-```
-/setchesttimer 1800  # 30 min instead of 10
-```
-
----
-
-### Q: Too many particles?
-**A:** Disable particles:
-```
-/togglefeature particles
-```
-
-Or reduce in config:
-```yaml
-features:
-  effects:
-    particles: false
+    particles:        false
     chest-beacon-beam: false
+
+features:
+  guardians:
+    common-count:    1
+    rare-count:      2
+    legendary-count: 3
 ```
+
+Increase spawn interval: `/setchesttimer 1800`
 
 ---
 
 ## Compatibility
 
-### Q: Works with WorldGuard?
-**A:** Yes! Plugin respects WorldGuard regions.
-
-Chests won't spawn in protected regions if configured.
-
----
-
-### Q: Works with GriefPrevention?
-**A:** Yes! Similar to WorldGuard.
-
----
+### Q: Works with WorldGuard / GriefPrevention / Lands?
+Yes — these are detected automatically for both chest protection zone creation and spawn location filtering.
 
 ### Q: Works with economy plugins?
-**A:** Yes! No conflicts. You can:
-- Give money for opening chests (custom hook)
-- Sell legendary items
-- Charge for Summoner Apples
-
----
+Yes. No conflicts. You can use legendary items as high-value trade goods or configure Summoner Apples as donator rewards.
 
 ### Q: Works with McMMO?
-**A:** Yes! No conflicts. Legendary items still gain McMMO XP.
-
----
-
-### Q: Works with claim plugins?
-**A:** Usually yes. Chest spawns in wilderness, not in claims.
-
-If spawning in claims, configure spawn zone to avoid claimed areas.
-
----
-
-## Multiplayer
-
-### Q: Only one player can open chest?
-**A:** No! Chest is normal Minecraft chest - multiple players can access.
-
-**However:**
-- First player to open gets achievement
-- Loot disappears when taken
-
----
-
-### Q: Can teams share chests?
-**A:** Yes! Bring your friends:
-- Work together to kill guardians
-- Share the loot
-- Both get achievements/stats
-
----
-
-### Q: PvP at chests?
-**A:** Depends on server rules!
-
-**Legendary item PvP:**
-```yaml
-abilities:
-  pvp-protection: true  # Items don't work on players
-  pvp-protection: false # Full PvP
-```
-
----
-
-## Summoner Apple
-
-### Q: How do I get Summoner Apples?
-**Methods:**
-
-1. **Find in Legendary chests** (5% chance)
-2. **Admin command:** `/giveapple PlayerName 1`
-3. **Custom loot:** Add to loot table
-
----
-
-### Q: Summoner Apple doesn't work?
-**Check:**
-```
-/chestconfig get summoner-apple.enabled
-```
-
-If disabled:
-```
-/chestconfig set summoner-apple.enabled true
-```
-
----
-
-### Q: Does apple reset spawn timer?
-**A:** NO! Apple spawns EXTRA chest without affecting timer.
-
-**Example:**
-```
-Timer: 5 minutes until next spawn
-Player uses apple → chest spawns immediately
-Timer: Still 5 minutes (unchanged)
-```
+Yes. Legendary items still gain McMMO XP normally.
 
 ---
 
 ## Miscellaneous
 
 ### Q: Can I change language?
-**A:** Yes! 10 languages available:
 ```yaml
-language: "en"  # English
-language: "ru"  # Russian
-language: "ua"  # Ukrainian
-language: "es"  # Spanish
-language: "de"  # German
-language: "fr"  # French
-language: "zh"  # Chinese
-language: "pt"  # Portuguese
-language: "pl"  # Polish
-language: "it"  # Italian
+language: "ru"  # or any supported code
 ```
 
-Reload:
-```
-/reloadchestconfig
-```
-
----
+Run `/reloadchestconfig` after changing.
 
 ### Q: Can I customize messages?
-**A:** Yes! Edit language files:
-```
-/plugins/SpawnChestPlugin/lang/en.yml
-```
+Edit `plugins/SpawnChestPlugin/lang/en.yml` (or your language file). Run `/reloadchestconfig` after saving.
 
-Change any message, reload config.
+### Q: Minecraft 26.1 / 26.1.1 support?
+Yes. Version 4.4 handles Mojang's new versioning scheme automatically. No changes needed on the server side.
 
----
-
-### Q: How do I report bugs?
-**A:**
-
-1. **Check if bug is known** - search existing issues
-2. **Gather information:**
-   - Minecraft version
-   - Plugin version
-   - Server software (Paper/Spigot)
-   - Console error (if any)
-   - Steps to reproduce
-3. **Submit:** GitHub Issues
-
----
-
-### Q: Can I request features?
-**A:** Yes! Submit feature requests on GitHub.
-
-**Popular requests:**
-- [ ] MySQL database support
-- [ ] Multiple chest spawns
-- [ ] Custom mob guardians
-- [ ] Web dashboard
-- [ ] More achievements
-- [ ] XP-based ranks
-
----
+### Q: How do I report a bug?
+1. Search existing issues first
+2. Include: Minecraft version, plugin version, server software, console error, steps to reproduce
+3. Submit at [[GitHub Issues](https://github.com/Fragmer2/ChestSpawn/issues)](https://github.com/Fragmer2/ChestSpawn/issues)
 
 ### Q: Is source code available?
-**A:** Yes! Open source on GitHub.
-
-**You can:**
-- View code
-- Fork & modify
-- Submit pull requests
-- Report issues
-
----
-
-### Q: Can I modify the plugin?
-**A:** Yes! It's open source.
- 
-**If you distribute modified version:**
-- Credit original author
-- Follow license terms
-- Don't claim as fully your own
-
----
-
-### Q: Where's the API documentation?
-**A:** See [API Documentation](API) page for developers.
-
----
-
-## Still Need Help?
-
-**Contact methods:**
-1.  GitHub Issues - Bug reports & features https://github.com/Fragmer2/ChestSpawn/issues
-2.  Discord - Quick help & community https://discord.gg/cgwAMXDcyh
-
-**Before asking:**
-1.  Read this FAQ
-2.  Check Troubleshooting page
-3.  Search existing issues
-4.  Include error messages & versions
+Yes — [[GitHub](https://github.com/Fragmer2/ChestSpawn)](https://github.com/Fragmer2/ChestSpawn). Open source under MIT.
